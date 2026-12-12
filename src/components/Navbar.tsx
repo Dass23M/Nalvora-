@@ -30,15 +30,15 @@ export function Navbar({ variant = "white" }: NavbarProps) {
         <Link
           href="/"
           className="shrink-0 flex items-center focus:outline-none"
-          aria-label="Therapy Care Home"
+          aria-label="NalVora Home"
         >
           <Image
-            src="/images/default.svg"
-            alt="Therapy Care"
-            width={136}
-            height={34}
+            src="/images/nalvora-header-horizontal.png"
+            alt="NalVora — A New Beginning For Change"
+            width={755}
+            height={220}
             priority
-            className="h-8 w-auto"
+            className="h-10 sm:h-11 w-auto object-contain"
           />
         </Link>
 

@@ -66,13 +66,13 @@ export function Footer() {
 
             {/* Center Column: Brand Logo & Socials */}
             <div className="md:col-span-4 flex flex-col items-start md:items-center justify-center">
-              <Link href="/" aria-label="Therapy Care">
+              <Link href="/" aria-label="NalVora">
                 <Image
-                  src="/images/default.svg"
-                  alt="Therapy Care"
-                  width={210}
-                  height={54}
-                  className="h-12 w-auto"
+                  src="/images/nalvora-logo-transparent.png"
+                  alt="NalVora — A New Beginning For Change"
+                  width={712}
+                  height={742}
+                  className="h-24 w-auto object-contain"
                 />
               </Link>
               <div className="mt-5 flex items-center gap-6">
