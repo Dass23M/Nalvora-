@@ -32,10 +32,25 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
-# vercel
+# vercel & turbo
 .vercel
+.turbo
 
-# typescript
+# typescript & lint caches
 *.tsbuildinfo
 next-env.d.ts
+.eslintcache
+
+# os & editors
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+.vscode/
+.idea/
+
+# temp & logs
+*.log
+/tmp/
+/temp/

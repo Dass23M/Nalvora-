@@ -3,7 +3,11 @@ export const siteConfig = {
   tagline: "Your Mental Health Matters",
   description:
     "Compassionate psychology consultation, couple therapy, family therapy, child counselling, and mental wellness support.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://therapycare.example.com",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://therapycare.example.com"),
   phone: "+1 202 555 0147",
   email: "hello@yourbrand.com",
   address: "4th Floor, Plot No.22,145\nMurphy Canyon Rd. Las Vegas",
