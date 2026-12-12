@@ -1,69 +1,618 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { AppointmentForm } from "@/components/AppointmentForm";
+import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
+import { services } from "@/data/services";
+import { caseStudies } from "@/data/case-studies";
+import { testimonials } from "@/data/testimonials";
+import { siteConfig } from "@/data/site";
 
-export default function Home() {
+export default function HomePage() {
+  const featuredCase1 = caseStudies[0]; // Child counselling
+  const featuredCase2 = caseStudies[1]; // Personal growth
+  const featuredCase3 = caseStudies[2]; // Mental health
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen flex flex-col">
+      <Navbar variant="white" />
+
+      <main className="flex-1">
+        {/* 1. HERO SECTION */}
+        <section
+          aria-label="Hero"
+          className="relative overflow-hidden pt-10 md:pt-14 pb-0"
+          style={{
+            background:
+              "linear-gradient(180deg, #213D3E 0%, #4E6463 45%, #B4B8B5 80%, #D9DAD7 100%)",
+          }}
+        >
+          {/* Decorative Left & Right SVGs */}
+          <Image
+            src="/images/left-decoration.svg"
+            alt=""
+            width={180}
+            height={500}
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden md:block absolute left-0 top-0 h-full w-auto opacity-35"
+          />
+          <Image
+            src="/images/right-decoration.svg"
+            alt=""
+            width={320}
+            height={480}
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden md:block absolute right-0 top-0 w-64 lg:w-80 h-auto opacity-45"
+          />
+
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 relative">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6 min-h-[540px] md:min-h-[640px]">
+              {/* Left Overlay Copy + Scroll Down */}
+              <div className="lg:col-span-5 z-20 pb-8 lg:pb-20 self-center">
+                <HeroReveal delay={0.05}>
+                  <h1 className="font-serif text-white text-[42px] sm:text-[56px] lg:text-[66px] leading-[1.03] tracking-tight uppercase">
+                    YOUR MENTAL
+                    <br />
+                    HEALTH{" "}
+                    <span className="font-script text-[#F2DF8D] lowercase text-[1.22em] font-normal tracking-normal inline-block ml-1">
+                      matters
+                    </span>
+                  </h1>
+                </HeroReveal>
+
+                <HeroReveal delay={0.18}>
+                  <p className="mt-4 text-white/90 text-[15px] font-light tracking-wide">
+                    Let&apos;s walk this journey together
+                  </p>
+                </HeroReveal>
+
+                <HeroReveal delay={0.3}>
+                  <a
+                    href="#services"
+                    aria-label="Scroll down to services"
+                    className="mt-10 md:mt-16 inline-flex items-center justify-center relative w-28 h-28 group"
+                  >
+                    <Image
+                      src="/images/scroll-down-button-image-2.svg"
+                      alt="Scroll down"
+                      width={112}
+                      height={112}
+                      className="w-28 h-28 animate-slow-spin"
+                    />
+                    <Image
+                      src="/images/scroll-down-button-image.svg"
+                      alt=""
+                      width={24}
+                      height={32}
+                      className="w-5 h-7 absolute transition-transform duration-300 group-hover:translate-y-1"
+                    />
+                  </a>
+                </HeroReveal>
+              </div>
+
+              {/* Center Hero Portrait */}
+              <div className="lg:col-span-5 z-10 flex justify-center lg:-ml-16">
+                <HeroReveal delay={0.12} className="w-full max-w-[490px]">
+                  <div className="relative w-full aspect-[4/4.6]">
+                    <Image
+                      src="/images/home-image.jpg"
+                      alt="Calm woman sitting on a sofa in a warm therapy room"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 490px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </HeroReveal>
+              </div>
+
+              {/* Right Column: 12 Years of Experience */}
+              <div className="lg:col-span-2 z-20 pb-8 lg:pb-14 flex lg:flex-col items-baseline lg:items-end justify-between lg:justify-end text-right gap-3">
+                <HeroReveal delay={0.25}>
+                  <p className="font-serif text-[48px] md:text-[60px] leading-none text-[#1E3536]">
+                    12
+                  </p>
+                  <p className="mt-1 text-[11px] tracking-[0.16em] uppercase text-[#1E3536] font-medium">
+                    YEARS OF EXPERIENCE
+                  </p>
+                </HeroReveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. SERVICES SECTION */}
+        <section
+          id="services"
+          className="relative pt-16 md:pt-24 pb-24"
+          style={{
+            background:
+              "linear-gradient(180deg, #FFFFFF 0%, #FDF8DF 22%, #EFE096 65%, #EFE096 100%)",
+          }}
+        >
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+            <FadeUp className="text-center relative">
+              <p
+                aria-hidden="true"
+                className="font-serif text-[64px] sm:text-[110px] lg:text-[165px] leading-none tracking-wide text-[#E5D384]/60 uppercase select-none"
+              >
+                SERVICES
+              </p>
+              <h2 className="font-serif text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.12] text-[#1E3536] uppercase -mt-4 sm:-mt-8 lg:-mt-12 relative z-10">
+                PSYCHOLOGY
+                <br />
+                CONSULTATION SERVICES
+              </h2>
+            </FadeUp>
+
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {services.map((service, idx) => (
+                <FadeUp key={service.slug} delay={idx * 0.06}>
+                  <Link
+                    href={`/service/${service.slug}`}
+                    className="group block h-full"
+                  >
+                    {/* Overlapping Image */}
+                    <div className="mx-5 -mb-12 relative z-10 overflow-hidden aspect-[3/2] shadow-sm">
+                      <Image
+                        src={service.thumbnail}
+                        alt={service.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+
+                    {/* White Card Body */}
+                    <div className="bg-white pt-18 pb-10 px-6 text-center h-[calc(100%-5rem)] flex flex-col items-center transition-shadow duration-300 group-hover:shadow-md">
+                      <Image
+                        src={service.icon}
+                        alt=""
+                        width={44}
+                        height={44}
+                        className="w-11 h-11 mb-4"
+                      />
+                      <h3 className="font-serif text-[20px] text-[#1E3536] uppercase tracking-wide group-hover:text-[#F17C53] transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#526162] max-w-xs">
+                        {service.shortDescription}
+                      </p>
+                    </div>
+                  </Link>
+                </FadeUp>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. HEALING JOURNEY HIGHLIGHTS (CASE STUDIES BENTO) */}
+        <section className="bg-white py-20 md:py-28">
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {/* Row 1, Col 1: Yellow Case Study Card */}
+              <FadeUp delay={0.05}>
+                <Link
+                  href={`/case-studies/${featuredCase1.slug}`}
+                  className="bg-[#EFE096] p-8 flex flex-col justify-between min-h-[340px] h-full group hover:bg-[#ebd982] transition-colors"
+                >
+                  <div>
+                    <span className="inline-block bg-white text-[#1E3536] text-[12px] px-3 py-1">
+                      {featuredCase1.category}
+                    </span>
+                  </div>
+                  <div className="mt-10">
+                    <h3 className="font-serif text-[22px] leading-snug text-[#1E3536] uppercase group-hover:text-[#F17C53] transition-colors">
+                      {featuredCase1.title}
+                    </h3>
+                    <p className="mt-3 text-[13.5px] leading-relaxed text-[#465152]">
+                      {featuredCase1.summary}
+                    </p>
+                  </div>
+                </Link>
+              </FadeUp>
+
+              {/* Row 1, Col 2: Case Study Photo */}
+              <FadeUp delay={0.1}>
+                <Link
+                  href={`/case-studies/${featuredCase1.slug}`}
+                  className="block relative min-h-[340px] h-full overflow-hidden group"
+                >
+                  <Image
+                    src={featuredCase1.thumbnail}
+                    alt={featuredCase1.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 420px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </Link>
+              </FadeUp>
+
+              {/* Row 1, Col 3: Section Heading */}
+              <FadeUp
+                delay={0.15}
+                className="flex flex-col justify-between py-2 md:pl-4"
+              >
+                <h2 className="font-serif text-[38px] sm:text-[44px] lg:text-[50px] leading-[1.08] text-[#1E3536] uppercase">
+                  HEALING
+                  <br />
+                  JOURNEY
+                  <br />
+                  HIGHLIGHTS
+                </h2>
+                <div className="mt-6">
+                  <Link
+                    href="/case-studies"
+                    className="inline-flex items-center gap-2 text-[14px] font-medium text-[#1E3536] hover:text-[#F17C53] underline underline-offset-4 transition-colors"
+                  >
+                    Explore all case studies
+                  </Link>
+                </div>
+              </FadeUp>
+
+              {/* Row 2, Col 1: Photo */}
+              <FadeUp delay={0.1}>
+                <Link
+                  href={`/case-studies/${featuredCase2.slug}`}
+                  className="block relative min-h-[340px] h-full overflow-hidden group"
+                >
+                  <Image
+                    src={featuredCase2.thumbnail}
+                    alt={featuredCase2.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 420px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </Link>
+              </FadeUp>
+
+              {/* Row 2, Col 2: Yellow Card 2 */}
+              <FadeUp delay={0.15}>
+                <Link
+                  href={`/case-studies/${featuredCase2.slug}`}
+                  className="bg-[#EFE096] p-8 flex flex-col justify-between min-h-[340px] h-full group hover:bg-[#ebd982] transition-colors"
+                >
+                  <div>
+                    <span className="inline-block bg-white text-[#1E3536] text-[12px] px-3 py-1">
+                      {featuredCase2.category}
+                    </span>
+                  </div>
+                  <div className="mt-10">
+                    <h3 className="font-serif text-[22px] leading-snug text-[#1E3536] uppercase group-hover:text-[#F17C53] transition-colors">
+                      {featuredCase2.title}
+                    </h3>
+                    <p className="mt-3 text-[13.5px] leading-relaxed text-[#465152]">
+                      {featuredCase2.summary}
+                    </p>
+                  </div>
+                </Link>
+              </FadeUp>
+
+              {/* Row 2, Col 3: Yellow Card 3 */}
+              <FadeUp delay={0.2}>
+                <Link
+                  href={`/case-studies/${featuredCase3.slug}`}
+                  className="bg-[#EFE096] p-8 flex flex-col justify-between min-h-[340px] h-full group hover:bg-[#ebd982] transition-colors"
+                >
+                  <div>
+                    <span className="inline-block bg-white text-[#1E3536] text-[12px] px-3 py-1">
+                      {featuredCase3.category}
+                    </span>
+                  </div>
+                  <div className="mt-10">
+                    <h3 className="font-serif text-[22px] leading-snug text-[#1E3536] uppercase group-hover:text-[#F17C53] transition-colors">
+                      {featuredCase3.title}
+                    </h3>
+                    <p className="mt-3 text-[13.5px] leading-relaxed text-[#465152]">
+                      {featuredCase3.summary}
+                    </p>
+                  </div>
+                </Link>
+              </FadeUp>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. ABOUT / MISSION BANNER */}
+        <section className="relative bg-[#1E3838] text-white py-20 md:py-28 overflow-hidden">
+          <Image
+            src="/images/home-image.svg"
+            alt=""
+            width={420}
+            height={600}
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden md:block absolute right-0 top-0 h-full w-auto opacity-25"
+          />
+
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 relative z-10">
+            <FadeUp>
+              <h2 className="font-serif text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] uppercase max-w-4xl">
+                A WORLD OF RESILIENT MINDS
+                <br />
+                AND FLOURISHING HEARTS
+              </h2>
+            </FadeUp>
+
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <FadeUp delay={0.1} className="lg:col-span-5">
+                <div className="relative aspect-[4/3.4] w-full overflow-hidden">
+                  <Image
+                    src="/images/home-image-2.jpg"
+                    alt="Therapist listening compassionately to a couple"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover"
+                  />
+                </div>
+              </FadeUp>
+
+              <FadeUp delay={0.2} className="lg:col-span-6 lg:col-start-7">
+                <h3 className="text-[16px] sm:text-[18px] font-medium uppercase leading-relaxed tracking-wide text-white">
+                  WE ARE COMMITTED TO FOSTERING A WARM, EMPATHETIC, AND
+                  NON-DISCRIMINATORY ENVIRONMENT
+                </h3>
+                <p className="mt-5 text-[14px] leading-[1.75] text-white/80">
+                  From the moment you connect with us, you become more than just
+                  a client or a case – you become part of our community, and
+                  your journey becomes our collective mission. Whether
+                  you&apos;re facing challenges, seeking guidance, or pursuing
+                  goals, we&apos;re here to walk alongside you every step of the
+                  way.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-6">
+                  <Link
+                    href="/about"
+                    className="inline-block bg-[#F17C53] hover:bg-[#e06940] text-white text-[13.5px] font-medium px-6 py-3 transition-colors"
+                  >
+                    Learn more about us
+                  </Link>
+                  <Link
+                    href="/team"
+                    className="text-[13.5px] text-white/90 hover:text-[#F2DF8D] underline underline-offset-4 transition-colors"
+                  >
+                    Meet our psychologists
+                  </Link>
+                </div>
+              </FadeUp>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. TESTIMONIALS SECTION */}
+        <section className="bg-[#FCE1D6] py-20 md:py-28 overflow-hidden">
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+            <FadeUp className="text-center relative">
+              <p
+                aria-hidden="true"
+                className="font-serif text-[48px] sm:text-[96px] lg:text-[148px] leading-none tracking-wide text-[#F4BCA7] uppercase select-none"
+              >
+                TESTIMONIALS
+              </p>
+              <h2 className="font-serif text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.12] text-[#1E3536] uppercase -mt-3 sm:-mt-7 lg:-mt-10 relative z-10">
+                WORDS OF ENCOURAGEMENT
+              </h2>
+            </FadeUp>
+
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+              {testimonials.map((item, idx) => (
+                <FadeUp key={item.name} delay={idx * 0.08}>
+                  <article
+                    className={`bg-white p-6 sm:p-7 shadow-sm ${item.tilt} hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 h-full flex flex-col justify-between`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0">
+                          <Image
+                            src={item.avatar}
+                            alt={item.name}
+                            fill
+                            sizes="40px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <h3 className="text-[12.5px] font-medium tracking-wider uppercase text-[#1E3536]">
+                          {item.name}
+                        </h3>
+                      </div>
+                      <p className="text-[13.5px] leading-[1.65] text-[#526162]">
+                        {item.quote}
+                      </p>
+                    </div>
+                  </article>
+                </FadeUp>
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <Link
+                href="/review"
+                className="inline-block text-[14px] text-[#1E3536] hover:text-[#F17C53] underline underline-offset-4 transition-colors"
+              >
+                Read all client reviews
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. PRICING / THERAPY COSTS */}
+        <section
+          className="py-20 md:py-28"
+          style={{
+            background:
+              "linear-gradient(180deg, #FCE1D6 0%, #FFFFFF 14%, #FFFFFF 100%)",
+          }}
+        >
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+            <FadeUp>
+              <p className="text-[12px] tracking-[0.18em] uppercase text-[#F17C53] font-medium">
+                PRICING
+              </p>
+              <h2 className="mt-2 font-serif text-[36px] sm:text-[46px] text-[#1E3536] uppercase">
+                THERAPY COSTS
+              </h2>
+            </FadeUp>
+
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
+              {siteConfig.pricingPlans.map((plan, idx) => (
+                <FadeUp key={plan.name} delay={idx * 0.08}>
+                  <div
+                    className="p-8 sm:p-10 flex flex-col justify-between h-full"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #EFE096 0%, #FAF5DC 75%, #FFFFFF 100%)",
+                    }}
+                  >
+                    <div>
+                      <h3 className="text-[15px] tracking-wider uppercase text-[#1E3536] font-normal">
+                        {plan.name}
+                      </h3>
+                      <div className="mt-3 flex items-baseline gap-1">
+                        <span className="font-serif text-[46px] sm:text-[52px] leading-none text-[#1E3536]">
+                          {plan.price}
+                        </span>
+                        <span className="text-[13px] text-[#526162]">
+                          {plan.period}
+                        </span>
+                      </div>
+
+                      <ul className="mt-7 space-y-3.5">
+                        {plan.features.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-center gap-3 text-[13.5px] text-[#465152]"
+                          >
+                            <Image
+                              src="/images/pricing-card-di8uuvzi.svg"
+                              alt=""
+                              width={14}
+                              height={14}
+                              className="w-3.5 h-3.5 shrink-0"
+                            />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Link
+                      href="/book-an-appointment"
+                      className="mt-10 block w-full bg-[#F17C53] hover:bg-[#df6840] text-white text-center text-[14px] font-medium py-3.5 transition-colors"
+                    >
+                      Book now
+                    </Link>
+                  </div>
+                </FadeUp>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. BOOK AN APPOINTMENT / CONTACT SECTION */}
+        <section
+          className="py-20 md:py-28"
+          style={{
+            background:
+              "linear-gradient(90deg, #F8C6B3 0%, #FAD9CC 45%, #FFFFFF 100%)",
+          }}
+        >
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+            <FadeUp>
+              <p className="text-[12px] tracking-[0.18em] uppercase text-[#F17C53] font-medium">
+                BOOK AN APPOINTMENT
+              </p>
+              <h2 className="mt-2 font-serif text-[34px] sm:text-[46px] leading-[1.1] text-[#1E3536] uppercase max-w-2xl">
+                SCHEDULE YOUR FIRST
+                <br />
+                STEP TOWARD HEALING
+              </h2>
+            </FadeUp>
+
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left: Coral-framed White Form */}
+              <FadeUp delay={0.08} className="lg:col-span-6">
+                <div
+                  className="p-6 sm:p-8"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #F17C53 0%, #F7A98D 65%, #FFFFFF 100%)",
+                  }}
+                >
+                  <AppointmentForm mode="contact" />
+                </div>
+              </FadeUp>
+
+              {/* Right: Hours, Contact, Address, Dark Teal FAQ Box */}
+              <FadeUp
+                delay={0.15}
+                className="lg:col-span-6 flex flex-col justify-between gap-10"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div>
+                    <h3 className="font-serif text-[18px] text-[#1E3536] uppercase tracking-wide">
+                      OPENING HOURS:
+                    </h3>
+                    <ul className="mt-3 space-y-2 text-[13.5px] text-[#526162]">
+                      {siteConfig.openingHours.map((item) => (
+                        <li key={item.label}>
+                          {item.label} : {item.value}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-serif text-[18px] text-[#1E3536] uppercase tracking-wide">
+                      CONTACT:
+                    </h3>
+                    <div className="mt-3 space-y-2 text-[13.5px] text-[#526162]">
+                      <p>
+                        <a
+                          href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                          className="underline underline-offset-4 hover:text-[#F17C53] transition-colors"
+                        >
+                          {siteConfig.phone}
+                        </a>
+                      </p>
+                      <p>
+                        <a
+                          href={`mailto:${siteConfig.email}`}
+                          className="underline underline-offset-4 hover:text-[#F17C53] transition-colors"
+                        >
+                          {siteConfig.email}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <h3 className="font-serif text-[18px] text-[#1E3536] uppercase tracking-wide">
+                      ADDRESS:
+                    </h3>
+                    <p className="mt-3 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed">
+                      {siteConfig.address}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Dark Teal FAQ Banner */}
+                <Link
+                  href="/contact#faqs"
+                  className="bg-[#1E3838] hover:bg-[#162b2b] text-white p-10 sm:p-12 text-center transition-colors block"
+                >
+                  <p className="text-[16px] sm:text-[18px] leading-relaxed tracking-wide uppercase">
+                    STILL HAVE QUESTIONS? TAKE
+                    <br />A LOOK THROUGH OUR{" "}
+                    <span className="underline underline-offset-4">FAQS</span>.
+                  </p>
+                </Link>
+              </FadeUp>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <Footer />
     </div>
   );
 }
