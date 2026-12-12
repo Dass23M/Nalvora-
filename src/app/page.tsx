@@ -22,10 +22,10 @@ export default function HomePage() {
         {/* 1. HERO SECTION */}
         <section
           aria-label="Hero"
-          className="relative overflow-hidden pt-10 md:pt-14 pb-0"
+          className="relative overflow-hidden lg:h-[650px] xl:h-[720px] flex items-stretch"
           style={{
             background:
-              "linear-gradient(180deg, #213D3E 0%, #4E6463 45%, #B4B8B5 80%, #D9DAD7 100%)",
+              "linear-gradient(180deg, #223E3F 0%, #4E6261 45%, #B8BCBA 82%, #D5D7D4 100%)",
           }}
         >
           {/* Decorative Left & Right SVGs */}
@@ -35,89 +35,100 @@ export default function HomePage() {
             width={180}
             height={500}
             aria-hidden="true"
-            className="pointer-events-none select-none hidden md:block absolute left-0 top-0 h-full w-auto opacity-35"
+            className="pointer-events-none select-none hidden md:block absolute left-0 top-0 h-full w-auto opacity-35 z-10"
           />
           <Image
             src="/images/right-decoration.svg"
             alt=""
-            width={320}
-            height={480}
+            width={340}
+            height={500}
             aria-hidden="true"
-            className="pointer-events-none select-none hidden md:block absolute right-0 top-0 w-64 lg:w-80 h-auto opacity-45"
+            className="pointer-events-none select-none hidden md:block absolute right-0 top-0 w-56 lg:w-[21%] lg:max-w-[340px] h-auto opacity-45 z-10"
           />
 
-          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 relative">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6 min-h-[540px] md:min-h-[640px]">
-              {/* Left Overlay Copy + Scroll Down */}
-              <div className="lg:col-span-5 z-20 pb-8 lg:pb-20 self-center">
+          {/* Full-Height Center-Right Hero Portrait (Flush Top to Bottom on Desktop) */}
+          <div className="hidden lg:block absolute inset-y-0 left-[27.8%] w-[51.2%] z-10">
+            <Image
+              src="/images/home-image.jpg"
+              alt="Calm woman sitting on a sofa in a warm therapy room"
+              fill
+              priority
+              sizes="52vw"
+              className="object-cover object-top"
+            />
+          </div>
+
+          <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 relative z-20 flex flex-col lg:flex-row justify-between">
+            {/* Left Overlay Copy + Scroll Down */}
+            <div className="pt-10 pb-8 lg:py-14 flex flex-col justify-between lg:w-[48%]">
+              <div className="lg:mt-14 xl:mt-16">
                 <HeroReveal delay={0.05}>
-                  <h1 className="font-serif text-white text-[42px] sm:text-[56px] lg:text-[66px] leading-[1.03] tracking-tight uppercase">
-                    YOUR MENTAL
-                    <br />
-                    HEALTH{" "}
-                    <span className="font-script text-[#F2DF8D] lowercase text-[1.22em] font-normal tracking-normal inline-block ml-1">
-                      matters
+                  <h1 className="font-serif text-white text-[42px] sm:text-[56px] lg:text-[70px] xl:text-[82px] leading-[1.02] tracking-tight uppercase">
+                    <span className="block lg:whitespace-nowrap">
+                      YOUR MENTAL
+                    </span>
+                    <span className="block lg:whitespace-nowrap">
+                      HEALTH{" "}
+                      <span className="font-script text-[#F2DF8D] lowercase text-[1.22em] font-normal tracking-normal inline-block ml-1">
+                        matters
+                      </span>
                     </span>
                   </h1>
                 </HeroReveal>
 
                 <HeroReveal delay={0.18}>
-                  <p className="mt-4 text-white/90 text-[15px] font-light tracking-wide">
+                  <p className="mt-4 text-white/95 text-[14.5px] sm:text-[15px] font-light tracking-wide">
                     Let&apos;s walk this journey together
                   </p>
                 </HeroReveal>
-
-                <HeroReveal delay={0.3}>
-                  <a
-                    href="#services"
-                    aria-label="Scroll down to services"
-                    className="mt-10 md:mt-16 inline-flex items-center justify-center relative w-28 h-28 group"
-                  >
-                    <Image
-                      src="/images/scroll-down-button-image-2.svg"
-                      alt="Scroll down"
-                      width={112}
-                      height={112}
-                      className="w-28 h-28 animate-slow-spin"
-                    />
-                    <Image
-                      src="/images/scroll-down-button-image.svg"
-                      alt=""
-                      width={24}
-                      height={32}
-                      className="w-5 h-7 absolute transition-transform duration-300 group-hover:translate-y-1"
-                    />
-                  </a>
-                </HeroReveal>
               </div>
 
-              {/* Center Hero Portrait */}
-              <div className="lg:col-span-5 z-10 flex justify-center lg:-ml-16">
-                <HeroReveal delay={0.12} className="w-full max-w-[490px]">
-                  <div className="relative w-full aspect-[4/4.6]">
-                    <Image
-                      src="/images/home-image.jpg"
-                      alt="Calm woman sitting on a sofa in a warm therapy room"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 490px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </HeroReveal>
-              </div>
+              <HeroReveal delay={0.3}>
+                <a
+                  href="#services"
+                  aria-label="Scroll down to services"
+                  className="mt-8 lg:mt-0 inline-flex items-center justify-center relative w-28 h-28 group"
+                >
+                  <Image
+                    src="/images/scroll-down-button-image-2.svg"
+                    alt="Scroll down"
+                    width={112}
+                    height={112}
+                    className="w-28 h-28 animate-slow-spin"
+                  />
+                  <Image
+                    src="/images/scroll-down-button-image.svg"
+                    alt=""
+                    width={24}
+                    height={32}
+                    className="w-5 h-7 absolute transition-transform duration-300 group-hover:translate-y-1"
+                  />
+                </a>
+              </HeroReveal>
+            </div>
 
-              {/* Right Column: 12 Years of Experience */}
-              <div className="lg:col-span-2 z-20 pb-8 lg:pb-14 flex lg:flex-col items-baseline lg:items-end justify-between lg:justify-end text-right gap-3">
-                <HeroReveal delay={0.25}>
-                  <p className="font-serif text-[48px] md:text-[60px] leading-none text-[#1E3536]">
-                    12
-                  </p>
-                  <p className="mt-1 text-[11px] tracking-[0.16em] uppercase text-[#1E3536] font-medium">
-                    YEARS OF EXPERIENCE
-                  </p>
-                </HeroReveal>
-              </div>
+            {/* Mobile/Tablet Hero Portrait */}
+            <div className="lg:hidden relative w-full aspect-[4/4.2] my-2">
+              <Image
+                src="/images/home-image.jpg"
+                alt="Calm woman sitting on a sofa in a warm therapy room"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-top"
+              />
+            </div>
+
+            {/* Right Column: 12 Years of Experience */}
+            <div className="py-6 lg:pb-16 lg:self-end text-right lg:w-[20%]">
+              <HeroReveal delay={0.25}>
+                <p className="font-serif text-[48px] md:text-[58px] xl:text-[64px] leading-none text-[#1E3536]">
+                  12
+                </p>
+                <p className="mt-1.5 text-[11px] tracking-[0.16em] uppercase text-[#1E3536] font-medium">
+                  YEARS OF EXPERIENCE
+                </p>
+              </HeroReveal>
             </div>
           </div>
         </section>
