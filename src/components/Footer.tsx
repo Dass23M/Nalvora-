@@ -72,7 +72,8 @@ export function Footer() {
                   alt="NalVora — A New Beginning For Change"
                   width={712}
                   height={742}
-                  className="h-24 w-auto object-contain"
+                  quality={95}
+                  className="h-28 sm:h-32 w-auto object-contain brightness-[0.8] contrast-[1.24] saturate-[1.18] drop-shadow-[0_1px_1px_rgba(30,53,54,0.12)]"
                 />
               </Link>
               <div className="mt-5 flex items-center gap-6">

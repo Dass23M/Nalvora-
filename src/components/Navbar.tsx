@@ -37,8 +37,9 @@ export function Navbar({ variant = "white" }: NavbarProps) {
             alt="NalVora — A New Beginning For Change"
             width={755}
             height={220}
+            quality={95}
             priority
-            className="h-10 sm:h-11 w-auto object-contain"
+            className="h-12 sm:h-14 w-auto object-contain brightness-[0.8] contrast-[1.24] saturate-[1.18] drop-shadow-[0_1px_1px_rgba(30,53,54,0.12)] transition-transform duration-200 hover:scale-[1.02]"
           />
         </Link>
 
