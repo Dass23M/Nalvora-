@@ -54,3 +54,6 @@ ehthumbs.db
 *.log
 /tmp/
 /temp/
+
+.vercel
+.env*

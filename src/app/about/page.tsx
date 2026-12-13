@@ -8,7 +8,7 @@ import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Therapy Care's mission, compassionate psychologists, and 12+ years of clinical mental health excellence.",
+    "Learn about Nalvora's mission — A New Beginning For Change — our compassionate counselors, and our commitment to personalized mental health care.",
   alternates: { canonical: "/about" },
 };
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
             <HeroReveal className="lg:col-span-6">
               <p className="text-[12px] tracking-[0.18em] uppercase text-[#F2DF8D] font-medium">
-                ABOUT THERAPY CARE
+                ABOUT NALVORA
               </p>
               <h1 className="mt-3 font-serif text-[38px] sm:text-[52px] leading-[1.08] uppercase">
                 WALKING ALONGSIDE YOU TOWARD{" "}
@@ -47,10 +47,10 @@ export default function AboutPage() {
                 </span>
               </h1>
               <p className="mt-5 text-[14.5px] leading-[1.75] text-white/80 max-w-xl">
-                For over 12 years, Therapy Care has been dedicated to fostering
+                For over 12 years, Nalvora has been dedicated to fostering
                 resilient minds and flourishing hearts. Our multidisciplinary
-                team of licensed psychologists brings warmth, clinical rigor,
-                and genuine human connection to every session.
+                team of licensed counselors and psychologists brings warmth,
+                clinical rigor, and genuine human connection to every session.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link

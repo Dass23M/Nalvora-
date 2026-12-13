@@ -9,7 +9,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Book an Appointment",
   description:
-    "Schedule your therapy consultation online. Choose your preferred service, date, and time with Therapy Care.",
+    "Schedule your counseling or therapy consultation online. Choose your preferred service, date, and time with Nalvora.",
   alternates: { canonical: "/book-an-appointment" },
 };
 

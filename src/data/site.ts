@@ -1,13 +1,13 @@
 export const siteConfig = {
-  name: "Therapy Care",
-  tagline: "Your Mental Health Matters",
+  name: "Nalvora",
+  tagline: "A New Beginning For Change",
   description:
-    "Compassionate psychology consultation, couple therapy, family therapy, child counselling, and mental wellness support.",
+    "Nalvora — A New Beginning For Change. Compassionate counseling and mental health care for individuals, couples, families, and children. Evidence-based therapy for anxiety, depression, stress, and emotional well-being.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://therapycare.example.com"),
+      : "https://nalvora.vercel.app"),
   phone: "+1 202 555 0147",
   email: "hello@yourbrand.com",
   address: "4th Floor, Plot No.22,145\nMurphy Canyon Rd. Las Vegas",

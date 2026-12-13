@@ -5,45 +5,58 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Therapy Care — Your Mental Health Matters",
-    template: "%s | Therapy Care",
+    default: "Nalvora — Counseling & Mental Health Care | A New Beginning For Change",
+    template: "%s | Nalvora",
   },
   description: siteConfig.description,
+  applicationName: "Nalvora",
   keywords: [
-    "therapy care",
-    "mental health",
+    "Nalvora",
+    "counseling",
+    "mental health care",
     "psychology consultation",
+    "therapy",
     "couple therapy",
     "family therapy",
     "child counselling",
     "depression counselling",
-    "anxiety counselling",
+    "anxiety and stress counselling",
+    "emotional well-being",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Therapy Care — Your Mental Health Matters",
+    title: "Nalvora — Counseling & Mental Health Care | A New Beginning For Change",
     description: siteConfig.description,
     images: [
       {
         url: "/images/home-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Therapy Care — Compassionate Mental Health Support",
+        alt: "Nalvora — A New Beginning For Change",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Therapy Care — Your Mental Health Matters",
+    title: "Nalvora — Counseling & Mental Health Care",
     description: siteConfig.description,
     images: ["/images/home-image.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

@@ -9,7 +9,7 @@ import { extendedReviews, reviewClientLogos } from "@/data/testimonials";
 export const metadata: Metadata = {
   title: "Client Reviews",
   description:
-    "Read words of encouragement and real client stories from Therapy Care consultations.",
+    "Read words of encouragement and real client stories from Nalvora counseling and mental health care sessions.",
   alternates: { canonical: "/review" },
 };
 
