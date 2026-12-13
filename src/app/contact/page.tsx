@@ -9,7 +9,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with our therapy team in Las Vegas. Ask questions, explore FAQs, or schedule a confidential consultation.",
+    "Get in touch with Nalvora's counseling team. Ask questions, explore FAQs, or schedule a confidential online consultation.",
   alternates: { canonical: "/contact" },
 };
 
@@ -114,7 +114,7 @@ export default function ContactPage() {
 
             <div>
               <h3 className="font-serif text-[17px] text-[#1E3536] uppercase">
-                ADDRESS
+                LOCATION
               </h3>
               <p className="mt-2.5 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed">
                 {siteConfig.address}

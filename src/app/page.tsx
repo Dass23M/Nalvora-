@@ -598,7 +598,7 @@ export default function HomePage() {
 
                   <div className="sm:col-span-2">
                     <h3 className="font-serif text-[18px] text-[#1E3536] uppercase tracking-wide">
-                      ADDRESS:
+                      LOCATION:
                     </h3>
                     <p className="mt-3 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed">
                       {siteConfig.address}

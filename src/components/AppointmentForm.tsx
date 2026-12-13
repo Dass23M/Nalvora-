@@ -140,7 +140,7 @@ export function AppointmentForm({
             id={`${mode}-email`}
             type="email"
             required
-            placeholder="hello@yourbrand.com"
+            placeholder="you@example.com"
             value={formData.email}
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })

@@ -69,15 +69,15 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     name: siteConfig.name,
+    alternateName: "Nalvora — A New Beginning For Change",
     description: siteConfig.description,
     url: siteConfig.url,
     telephone: siteConfig.phone,
     email: siteConfig.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "4th Floor, Plot No.22,145, Murphy Canyon Rd.",
-      addressLocality: "Las Vegas",
-      addressCountry: "US",
+    areaServed: "Worldwide",
+    availableService: {
+      "@type": "MedicalTherapy",
+      name: "Online Counseling & Mental Health Care",
     },
     openingHours: ["Mo-Fr 08:00-19:30", "Sa 08:00-17:30"],
   };

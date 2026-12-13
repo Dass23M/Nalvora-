@@ -143,9 +143,9 @@ export default function BookAppointmentPage() {
 
               <div className="sm:col-span-2">
                 <h3 className="font-serif text-[17px] text-[#1E3536] uppercase tracking-wide">
-                  ADDRESS:
+                  LOCATION:
                 </h3>
-                <p className="mt-3 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed underline underline-offset-4">
+                <p className="mt-3 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed">
                   {siteConfig.address}
                 </p>
               </div>

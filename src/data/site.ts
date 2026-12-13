@@ -8,19 +8,15 @@ export const siteConfig = {
     (process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : "https://nalvora.vercel.app"),
-  phone: "+1 202 555 0147",
-  email: "hello@yourbrand.com",
-  address: "4th Floor, Plot No.22,145\nMurphy Canyon Rd. Las Vegas",
+  phone: "+94 70 1551 878",
+  email: "hellonalvora@gmail.com",
+  address: "Online Counseling & Telehealth\nConfidential Video Consultations",
   openingHours: [
     { label: "Mon – Fri", value: "8:00 – 19:30" },
     { label: "Sat", value: "8:00 – 17:30" },
     { label: "Sun", value: "Closed" },
   ],
-  socials: [
-    { label: "FB", href: "https://facebook.com", name: "Facebook" },
-    { label: "YT", href: "https://youtube.com", name: "YouTube" },
-    { label: "IN", href: "https://linkedin.com", name: "LinkedIn" },
-  ],
+  socials: [] as { label: string; href: string; name: string }[],
   navLinks: [
     { label: "Home", href: "/" },
     { label: "Case Studies", href: "/case-studies" },
@@ -89,9 +85,9 @@ export const siteConfig = {
         "You can schedule an appointment directly through our Book an Appointment page or submit a message on our Contact page. Our care coordinator will confirm your slot within 24 hours.",
     },
     {
-      question: "Are online and in-person sessions both available?",
+      question: "How are counseling sessions conducted?",
       answer:
-        "Yes, we offer both confidential in-person sessions at our Las Vegas clinic and secure video telehealth consultations for your convenience.",
+        "All Nalvora sessions are currently conducted online via secure, confidential video consultations, allowing you to connect with our counselors from the comfort and privacy of your home.",
     },
     {
       question: "What happens during the initial consultation?",

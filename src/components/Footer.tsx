@@ -76,20 +76,22 @@ export function Footer() {
                   className="h-28 sm:h-32 w-auto object-contain brightness-[0.8] contrast-[1.24] saturate-[1.18] drop-shadow-[0_1px_1px_rgba(30,53,54,0.12)]"
                 />
               </Link>
-              <div className="mt-5 flex items-center gap-6">
-                {siteConfig.socials.map((soc) => (
-                  <a
-                    key={soc.label}
-                    href={soc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={soc.name}
-                    className="text-[12px] tracking-widest font-medium text-[#F17C53] hover:text-[#1E3536] transition-colors"
-                  >
-                    {soc.label}
-                  </a>
-                ))}
-              </div>
+              {siteConfig.socials.length > 0 && (
+                <div className="mt-5 flex items-center gap-6">
+                  {siteConfig.socials.map((soc) => (
+                    <a
+                      key={soc.label}
+                      href={soc.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={soc.name}
+                      className="text-[12px] tracking-widest font-medium text-[#F17C53] hover:text-[#1E3536] transition-colors"
+                    >
+                      {soc.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Right Column: Address, Phone, Email */}
@@ -97,7 +99,7 @@ export function Footer() {
               <div className="space-y-3.5 text-[14px] text-[#1E3536]">
                 <div className="flex items-start gap-3">
                   <span className="text-[#F17C53] font-medium w-5 shrink-0">
-                    A:
+                    L:
                   </span>
                   <p className="whitespace-pre-line leading-relaxed text-[#526162]">
                     {siteConfig.address}
