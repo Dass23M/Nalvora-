@@ -41,13 +41,15 @@ export default function TeamPage() {
                   className="group block bg-[#FAF5DC]/45 hover:bg-[#EFE096]/60 transition-colors h-full"
                 >
                   <div className="relative aspect-[4/4.6] w-full overflow-hidden">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
+                    <div className="relative w-full h-full transition-transform duration-500 group-hover:scale-105">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
+                        className={`object-cover ${member.imageClassName || "object-top"}`}
+                      />
+                    </div>
                   </div>
                   <div className="p-6">
                     <p className="text-[11.5px] tracking-wider uppercase text-[#F17C53] font-medium">

@@ -53,7 +53,7 @@ export default async function TeamMemberDetailPage({ params }: PageProps) {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 460px"
-                className="object-cover object-top"
+                className={`object-cover ${member.imageClassName || "object-top"}`}
               />
             </div>
           </HeroReveal>

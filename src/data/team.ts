@@ -5,6 +5,7 @@ export interface TeamMember {
   specialty: string;
   experience: string;
   image: string;
+  imageClassName?: string;
   bio: string;
   credentials: string[];
 }
@@ -17,6 +18,7 @@ export const teamMembers: TeamMember[] = [
     specialty: "Student, Youth & Adult Counseling",
     experience: "15+ Years",
     image: "/images/Warm Professional Office Portrait.png",
+    imageClassName: "object-[50%_40%] scale-[1.15]",
     bio: "Dinesh Pathirana brings over 15 years of dedicated nursing and counseling experience across Sri Lanka, Malaysia, and Italy. Specializing in student, youth, and adult counseling, he combines clinical healthcare insight with compassionate guidance—drawing on extensive hands-on experience in elder care and Down syndrome children care.",
     credentials: [
       "Clinical Nursing Experience (Sri Lanka)",
