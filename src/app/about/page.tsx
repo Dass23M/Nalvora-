@@ -47,10 +47,11 @@ export default function AboutPage() {
                 </span>
               </h1>
               <p className="mt-5 text-[14.5px] leading-[1.75] text-white/80 max-w-xl">
-                For over 12 years, Nalvora has been dedicated to fostering
-                resilient minds and flourishing hearts. Our multidisciplinary
-                team of licensed counselors and psychologists brings warmth,
-                clinical rigor, and genuine human connection to every session.
+                With over 15 years of clinical counseling experience, Nalvora is
+                dedicated to fostering resilient minds and flourishing hearts.
+                Our multidisciplinary team of counselors and psychologists brings
+                warmth, evidence-based care, and genuine human connection to
+                every online session.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link

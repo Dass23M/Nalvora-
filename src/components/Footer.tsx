@@ -3,25 +3,27 @@ import Link from "next/link";
 import { siteConfig } from "@/data/site";
 
 export function Footer() {
-  const logos = [...siteConfig.clientLogos, ...siteConfig.clientLogos];
+  const highlights = [
+    ...siteConfig.trustHighlights,
+    ...siteConfig.trustHighlights,
+  ];
 
   return (
     <footer className="w-full">
-      {/* Dark Teal Client Logo Strip */}
-      <div className="bg-[#1E3838] py-7 overflow-hidden border-y border-white/10">
-        <div className="flex w-max animate-marquee items-center gap-16 px-8">
-          {logos.map((logo, idx) => (
+      {/* Dark Teal Counseling Trust & Values Strip */}
+      <div className="bg-[#1E3838] py-6 overflow-hidden border-y border-white/10">
+        <div className="flex w-max animate-marquee items-center gap-12 px-8">
+          {highlights.map((item, idx) => (
             <div
-              key={`${logo}-${idx}`}
-              className="shrink-0 opacity-85 hover:opacity-100 transition-opacity"
+              key={`${item}-${idx}`}
+              className="shrink-0 flex items-center gap-12"
             >
-              <Image
-                src={logo}
-                alt="Partner clinic logo"
-                width={120}
-                height={32}
-                className="h-7 w-auto object-contain"
-              />
+              <span className="text-[12.5px] tracking-[0.18em] uppercase text-[#F2DF8D]/90 font-normal whitespace-nowrap">
+                {item}
+              </span>
+              <span aria-hidden="true" className="text-[#F17C53] text-xs">
+                ✦
+              </span>
             </div>
           ))}
         </div>

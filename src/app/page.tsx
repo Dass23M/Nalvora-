@@ -77,8 +77,8 @@ export default function HomePage() {
                 </HeroReveal>
 
                 <HeroReveal delay={0.18}>
-                  <p className="mt-4 text-white/95 text-[14.5px] sm:text-[15px] font-light tracking-wide">
-                    Let&apos;s walk this journey together
+                  <p className="mt-4 text-white/95 text-[14.5px] sm:text-[15.5px] font-light tracking-wide max-w-md drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
+                    Compassionate online counseling — a new beginning for change.
                   </p>
                 </HeroReveal>
               </div>
@@ -119,11 +119,11 @@ export default function HomePage() {
               />
             </div>
 
-            {/* Right Column: 12 Years of Experience */}
+            {/* Right Column: 15 Years of Experience */}
             <div className="py-6 lg:pb-16 lg:self-end text-right lg:w-[20%]">
               <HeroReveal delay={0.25}>
                 <p className="font-serif text-[48px] md:text-[58px] xl:text-[64px] leading-none text-[#1E3536]">
-                  12
+                  15
                 </p>
                 <p className="mt-1.5 text-[11px] tracking-[0.16em] uppercase text-[#1E3536] font-medium">
                   YEARS OF EXPERIENCE
@@ -151,9 +151,9 @@ export default function HomePage() {
                 SERVICES
               </p>
               <h2 className="font-serif text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.12] text-[#1E3536] uppercase -mt-4 sm:-mt-8 lg:-mt-12 relative z-10">
-                PSYCHOLOGY
+                PSYCHOLOGY &amp;
                 <br />
-                CONSULTATION SERVICES
+                COUNSELING SERVICES
               </h2>
             </FadeUp>
 
@@ -339,9 +339,9 @@ export default function HomePage() {
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 relative z-10">
             <FadeUp>
               <h2 className="font-serif text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] uppercase max-w-4xl">
-                A WORLD OF RESILIENT MINDS
+                A SAFE SPACE FOR HEALING
                 <br />
-                AND FLOURISHING HEARTS
+                AND LASTING CHANGE
               </h2>
             </FadeUp>
 
@@ -360,16 +360,15 @@ export default function HomePage() {
 
               <FadeUp delay={0.2} className="lg:col-span-6 lg:col-start-7">
                 <h3 className="text-[16px] sm:text-[18px] font-medium uppercase leading-relaxed tracking-wide text-white">
-                  WE ARE COMMITTED TO FOSTERING A WARM, EMPATHETIC, AND
-                  NON-DISCRIMINATORY ENVIRONMENT
+                  CONFIDENTIAL ONLINE COUNSELING BUILT ON EMPATHY, TRUST, AND
+                  EVIDENCE-BASED CARE
                 </h3>
                 <p className="mt-5 text-[14px] leading-[1.75] text-white/80">
-                  From the moment you connect with us, you become more than just
-                  a client or a case – you become part of our community, and
-                  your journey becomes our collective mission. Whether
-                  you&apos;re facing challenges, seeking guidance, or pursuing
-                  goals, we&apos;re here to walk alongside you every step of the
-                  way.
+                  At Nalvora, you are more than just an appointment – you are
+                  heard, supported, and respected. Whether you&apos;re
+                  navigating anxiety, relationship challenges, family
+                  transitions, or personal growth, our experienced counselors
+                  walk alongside you toward a brighter, healthier chapter.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-6">
                   <Link

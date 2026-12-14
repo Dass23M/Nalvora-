@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
-import { extendedReviews, reviewClientLogos } from "@/data/testimonials";
+import { extendedReviews } from "@/data/testimonials";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Client Reviews",
@@ -85,21 +86,19 @@ export default function ReviewsPage() {
             ))}
           </div>
 
-          {/* Partner Logos */}
+          {/* Nalvora Care Promise */}
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-20 pt-12 border-t border-black/10">
             <p className="text-center text-[12px] tracking-[0.18em] uppercase text-[#526162] mb-8">
-              TRUSTED BY COMMUNITY &amp; WELLNESS PARTNERS
+              OUR PROMISE TO EVERY CLIENT
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center opacity-75">
-              {reviewClientLogos.map((logo) => (
-                <Image
-                  key={logo}
-                  src={logo}
-                  alt="Wellness partner logo"
-                  width={120}
-                  height={36}
-                  className="h-8 w-auto object-contain invert"
-                />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {siteConfig.trustHighlights.slice(0, 4).map((pillar) => (
+                <div
+                  key={pillar}
+                  className="bg-[#1E3838] text-[#F2DF8D] py-4 px-5 text-center text-[12px] tracking-[0.14em] uppercase"
+                >
+                  {pillar}
+                </div>
               ))}
             </div>
 

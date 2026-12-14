@@ -30,17 +30,15 @@ export const siteConfig = {
     { label: "Reviews", href: "/review" },
     { label: "Book an Appointment", href: "/book-an-appointment" },
   ],
-  clientLogos: [
-    "/images/client-card-emwo442eo.svg",
-    "/images/client-card-emwo442eo-2.svg",
-    "/images/client-card-emwo442eo-3.svg",
-    "/images/client-card-emwo442eo-4.svg",
-    "/images/client-card-emwo442eo-5.svg",
-    "/images/client-card-emwo442eo-6.svg",
-    "/images/client-card-emwo442eo-7.svg",
-    "/images/client-card-emwo442eo-8.svg",
-    "/images/client-card-emwo442eo-9.svg",
-    "/images/client-card-emwo442eo-10.svg",
+  trustHighlights: [
+    "100% Confidential Sessions",
+    "15+ Years of Experience",
+    "Evidence-Based Counseling",
+    "Online Telehealth Worldwide",
+    "Compassionate & Non-Judgmental Care",
+    "Individual, Couple & Family Support",
+    "Flexible Scheduling",
+    "A New Beginning For Change",
   ],
   pricingPlans: [
     {
