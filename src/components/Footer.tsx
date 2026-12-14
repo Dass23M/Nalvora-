@@ -40,11 +40,10 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`text-[14px] transition-colors ${
-                        item.href === "/"
+                      className={`text-[14px] transition-colors ${item.href === "/"
                           ? "text-[#F17C53]"
                           : "text-[#1E3536] hover:text-[#F17C53]"
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </Link>
