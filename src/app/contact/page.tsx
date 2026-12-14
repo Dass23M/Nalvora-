@@ -28,24 +28,24 @@ export default function ContactPage() {
 
         <section className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-8 md:pt-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
-            {/* Left Therapist Photo */}
-            <HeroReveal className="lg:col-span-6">
+            {/* Left Therapist Photo (Cols 1-6, Row 1) */}
+            <HeroReveal className="lg:col-start-1 lg:col-end-7 lg:row-start-1">
               <div className="relative aspect-[4/4.5] w-full overflow-hidden">
                 <Image
                   src="/images/contact-image.jpg"
                   alt="Counselor taking notes in a serene consultation room"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 620px"
+                  sizes="(max-width: 1024px) 100vw, 660px"
                   className="object-cover"
                 />
               </div>
             </HeroReveal>
 
-            {/* Right Overlapping Coral-Framed Contact Form */}
+            {/* Right Overlapping Coral-Framed Contact Form (Cols 6-12, Row 1) */}
             <HeroReveal
               delay={0.1}
-              className="lg:col-span-7 lg:-ml-20 lg:mt-14 relative z-10"
+              className="lg:col-start-6 lg:col-end-13 lg:row-start-1 mt-8 lg:mt-14 relative z-10"
             >
               <div
                 className="p-7 sm:p-9 shadow-sm"
