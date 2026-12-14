@@ -14,16 +14,20 @@ const legalDocs: Record<
     updated: "December 2026",
     sections: [
       {
-        heading: "1. Information We Collect",
-        body: "When you submit a contact or appointment request on Therapy Care, we collect your name, email address, optional phone number, preferred service, and any message you choose to share.",
+        heading: "1. Practice Identity & Scope",
+        body: `${siteConfig.name} ("A New Beginning For Change") is a Sri Lanka-based online counseling and mental health care service. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit our website or book an online consultation.`,
       },
       {
-        heading: "2. Confidentiality & Care",
-        body: "We treat all inquiries and consultation details with strict confidentiality. Your contact information is used solely to coordinate your therapy session or respond to your questions.",
+        heading: "2. Information We Collect",
+        body: "When you submit a contact inquiry or appointment request, we collect your full name, email address, optional phone number, preferred counseling service, preferred date and time, and any message you voluntarily provide.",
       },
       {
-        heading: "3. Data Protection & Contact",
-        body: `We never sell or rent your personal information to third parties. If you would like your inquiry records updated or removed, please contact us at ${siteConfig.email}.`,
+        heading: "3. Client Confidentiality & Ethical Exceptions",
+        body: "All counseling inquiries, session discussions, and client records are held in strict professional confidence. We do not disclose your information to family members, employers, or third parties without your explicit consent, except where required by Sri Lankan law or when there is an imminent risk of serious harm to yourself, another person, or a child.",
+      },
+      {
+        heading: "4. Data Protection, Storage & Your Rights",
+        body: `We handle personal data in accordance with the principles of Sri Lanka's Personal Data Protection Act No. 9 of 2022 (PDPA). We never sell, rent, or trade your personal details. You may request access to, correction of, or deletion of your inquiry records at any time by contacting ${siteConfig.email} or ${siteConfig.phone}.`,
       },
     ],
   },
@@ -32,16 +36,24 @@ const legalDocs: Record<
     updated: "December 2026",
     sections: [
       {
-        heading: "1. Use of Website",
-        body: "The content on this website is provided for general informational and scheduling purposes and does not constitute emergency medical advice. If you are experiencing a crisis, please contact local emergency services immediately.",
+        heading: "1. Scope of Online Counseling Services",
+        body: `${siteConfig.name} provides scheduled online psychological counseling and emotional support sessions. Website content is for informational and booking purposes only and does not replace emergency psychiatric hospitalization or urgent medical diagnosis.`,
       },
       {
-        heading: "2. Appointments & Cancellations",
-        body: "Scheduled consultations are confirmed by our care coordinator. We kindly request at least 24 hours notice for rescheduling or cancellations.",
+        heading: "2. Mental Health Emergency & Crisis Disclaimer",
+        body: "Nalvora does not provide 24/7 crisis intervention or emergency medical care. If you or someone near you is experiencing suicidal thoughts, severe distress, or immediate danger in Sri Lanka, please contact emergency services immediately: 1926 (National Institute of Mental Health Helpline), 1333 (CCCline Emotional Support), 1990 (Suwa Seriya Ambulance), or 119 (Police Emergency). If you are outside Sri Lanka, please contact your local emergency number.",
       },
       {
-        heading: "3. Intellectual Property",
-        body: `All branding, text, and visual materials on this site belong to ${siteConfig.name} and may not be reproduced without prior written consent.`,
+        heading: "3. Booking Confirmation, Fees & 24-Hour Cancellation Policy",
+        body: "Appointment requests are confirmed by our care coordinator within 24 hours. Session fees are listed in Sri Lankan Rupees (LKR) with approximate USD equivalents for international clients. Please provide at least 24 hours' notice to reschedule or cancel a confirmed session; late cancellations or missed appointments without prior notice may be subject to the session fee.",
+      },
+      {
+        heading: "4. Telehealth Privacy & Client Conduct",
+        body: "To protect your privacy during online video sessions, please join from a quiet, private space with a stable internet connection. Recording audio or video of counseling sessions by either party without prior written consent is strictly prohibited.",
+      },
+      {
+        heading: "5. Intellectual Property & Governing Law",
+        body: `All branding, logos, text, and materials on this website belong to ${siteConfig.name} and may not be reproduced without written permission. These terms are governed by the laws of the Democratic Socialist Republic of Sri Lanka.`,
       },
     ],
   },
@@ -102,6 +114,24 @@ export default async function LegalPage({ params }: PageProps) {
                 </p>
               </section>
             ))}
+
+            {/* Prominent Crisis & Emergency Helpline Notice */}
+            <aside className="bg-[#FCE1D6]/70 border-l-4 border-[#F17C53] p-6 mt-10">
+              <h2 className="font-serif text-[18px] text-[#1E3536] uppercase">
+                EMERGENCY &amp; CRISIS SUPPORT (SRI LANKA)
+              </h2>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-[#465152]">
+                If you are in immediate crisis or need urgent emotional
+                support, please reach out to a 24-hour emergency helpline right
+                away:
+              </p>
+              <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13.5px] text-[#1E3536] font-medium">
+                <li>• 1926 — National Mental Health Helpline (NIMH)</li>
+                <li>• 1333 — CCCline Emotional Support</li>
+                <li>• 1990 — Suwa Seriya Emergency Ambulance</li>
+                <li>• 119 — Sri Lanka Police Emergency</li>
+              </ul>
+            </aside>
           </div>
         </div>
       </main>
