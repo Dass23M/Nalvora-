@@ -18,22 +18,22 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col">
       {/* Top Gradient Header + Overlapping Contact Layout */}
       <div
-        className="pb-24"
+        className="pb-20 md:pb-24"
         style={{
           background:
-            "linear-gradient(90deg, #FAD4C5 0%, #FDE7DF 45%, #FFFFFF 100%)",
+            "linear-gradient(90deg, #FFFFFF 0%, #FAD6C8 48%, #FFFFFF 100%)",
         }}
       >
         <Navbar variant="transparent" />
 
-        <section className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-10 md:pt-14">
+        <section className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-8 md:pt-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
             {/* Left Therapist Photo */}
             <HeroReveal className="lg:col-span-6">
-              <div className="relative aspect-[4/4.6] w-full overflow-hidden">
+              <div className="relative aspect-[4/4.5] w-full overflow-hidden">
                 <Image
                   src="/images/contact-image.jpg"
-                  alt="Therapist taking notes in a serene consultation room"
+                  alt="Counselor taking notes in a serene consultation room"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 620px"
@@ -45,10 +45,10 @@ export default function ContactPage() {
             {/* Right Overlapping Coral-Framed Contact Form */}
             <HeroReveal
               delay={0.1}
-              className="lg:col-span-7 lg:-ml-16 lg:mt-14 relative z-10"
+              className="lg:col-span-7 lg:-ml-20 lg:mt-14 relative z-10"
             >
               <div
-                className="p-6 sm:p-8 shadow-sm"
+                className="p-7 sm:p-9 shadow-sm"
                 style={{
                   background:
                     "linear-gradient(180deg, #F17C53 0%, #F7A98D 70%, #FFFFFF 100%)",
@@ -64,73 +64,99 @@ export default function ContactPage() {
         </section>
       </div>
 
-      {/* Clinic Details + FAQs Section */}
-      <section id="faqs" className="bg-white py-20 md:py-28">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <FadeUp className="lg:col-span-4 space-y-8">
-            <div>
-              <p className="text-[12px] tracking-[0.18em] uppercase text-[#F17C53] font-medium">
-                VISIT OR CALL
-              </p>
-              <h2 className="mt-2 font-serif text-[32px] text-[#1E3536] uppercase">
-                CLINIC INFORMATION
+      {/* 4-Column Quick Contact Strip (Matching Framer Contact Page) */}
+      <section className="bg-white py-16 md:py-20 border-b border-black/10">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+          <FadeUp className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-black/15 text-center">
+            <div className="py-6 lg:py-2 px-6">
+              <h2 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#1E3536]">
+                WHERE TO FIND US
               </h2>
-            </div>
-
-            <div>
-              <h3 className="font-serif text-[17px] text-[#1E3536] uppercase">
-                OPENING HOURS
-              </h3>
-              <ul className="mt-2.5 space-y-1.5 text-[13.5px] text-[#526162]">
-                {siteConfig.openingHours.map((item) => (
-                  <li key={item.label}>
-                    {item.label}: {item.value}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-serif text-[17px] text-[#1E3536] uppercase">
-                DIRECT CONTACT
-              </h3>
-              <p className="mt-2.5 text-[13.5px] text-[#526162]">
-                <a
-                  href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-[#F17C53] underline underline-offset-4"
-                >
-                  {siteConfig.phone}
-                </a>
+              <p className="mt-3 font-serif text-[17px] leading-relaxed text-[#526162] whitespace-pre-line">
+                {siteConfig.address}
               </p>
-              <p className="mt-1.5 text-[13.5px] text-[#526162]">
+            </div>
+
+            <div className="py-6 lg:py-2 px-6">
+              <h2 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#1E3536]">
+                SEND YOUR QUERIES
+              </h2>
+              <p className="mt-3">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="hover:text-[#F17C53] underline underline-offset-4"
+                  className="font-serif text-[17px] text-[#526162] underline underline-offset-4 hover:text-[#F17C53] transition-colors break-all"
                 >
                   {siteConfig.email}
                 </a>
               </p>
             </div>
 
-            <div>
-              <h3 className="font-serif text-[17px] text-[#1E3536] uppercase">
-                LOCATION
-              </h3>
-              <p className="mt-2.5 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed">
-                {siteConfig.address}
+            <div className="py-6 lg:py-2 px-6">
+              <h2 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#1E3536]">
+                TALK TO US DIRECTLY
+              </h2>
+              <p className="mt-3">
+                <a
+                  href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                  className="font-serif text-[17px] text-[#526162] underline underline-offset-4 hover:text-[#F17C53] transition-colors"
+                >
+                  {siteConfig.phone}
+                </a>
               </p>
             </div>
-          </FadeUp>
 
-          <FadeUp delay={0.1} className="lg:col-span-8">
+            <div className="py-6 lg:py-2 px-6">
+              {siteConfig.socials.length > 0 ? (
+                <>
+                  <h2 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#1E3536]">
+                    CONNECT WITH US
+                  </h2>
+                  <div className="mt-3 flex items-center justify-center gap-6">
+                    {siteConfig.socials.map((soc) => (
+                      <a
+                        key={soc.label}
+                        href={soc.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={soc.name}
+                        className="text-[12px] tracking-widest font-medium text-[#F17C53] hover:text-[#1E3536] transition-colors"
+                      >
+                        {soc.label}
+                      </a>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#1E3536]">
+                    OPENING HOURS
+                  </h2>
+                  <p className="mt-3 font-serif text-[16px] leading-relaxed text-[#526162]">
+                    Mon–Fri: 8:00 – 19:30
+                    <br />
+                    Sat: 8:00 – 17:30 · Sun: Closed
+                  </p>
+                </>
+              )}
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* FAQs Section */}
+      <section id="faqs" className="bg-white py-16 md:py-24">
+        <div className="max-w-[920px] mx-auto px-5 sm:px-8">
+          <FadeUp className="text-center">
             <p className="text-[12px] tracking-[0.18em] uppercase text-[#F17C53] font-medium">
               COMMON QUESTIONS
             </p>
-            <h2 className="mt-2 font-serif text-[32px] text-[#1E3536] uppercase">
+            <h2 className="mt-2 font-serif text-[32px] sm:text-[40px] text-[#1E3536] uppercase">
               FREQUENTLY ASKED QUESTIONS
             </h2>
+          </FadeUp>
 
-            <div className="mt-8 divide-y divide-black/10 border-y border-black/10">
+          <FadeUp delay={0.08}>
+            <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
               {siteConfig.faqs.map((faq) => (
                 <details key={faq.question} className="group py-5">
                   <summary className="flex items-center justify-between cursor-pointer list-none font-serif text-[19px] text-[#1E3536] group-hover:text-[#F17C53] transition-colors">
