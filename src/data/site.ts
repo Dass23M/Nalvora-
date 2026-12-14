@@ -43,7 +43,8 @@ export const siteConfig = {
   pricingPlans: [
     {
       name: "INDIVIDUAL THERAPY",
-      price: "$10.99",
+      price: "Rs. 3,000",
+      usdEquivalent: "$10 USD",
       period: "/session",
       features: [
         "50-minutes session",
@@ -55,7 +56,8 @@ export const siteConfig = {
     },
     {
       name: "FAMILY THERAPY",
-      price: "$29.99",
+      price: "Rs. 5,000",
+      usdEquivalent: "$17 USD",
       period: "/session",
       features: [
         "60-minutes session",
@@ -66,7 +68,8 @@ export const siteConfig = {
     },
     {
       name: "GROUP THERAPY",
-      price: "$49.99",
+      price: "Rs. 10,000",
+      usdEquivalent: "$33 USD",
       period: "/session",
       features: [
         "Discounts on additional services",

@@ -477,14 +477,18 @@ export default function HomePage() {
                       <h3 className="text-[15px] tracking-wider uppercase text-[#1E3536] font-normal">
                         {plan.name}
                       </h3>
-                      <div className="mt-3 flex items-baseline gap-1">
-                        <span className="font-serif text-[46px] sm:text-[52px] leading-none text-[#1E3536]">
+                      <div className="mt-3 flex items-baseline gap-1.5 flex-wrap">
+                        <span className="font-serif text-[40px] sm:text-[46px] leading-none text-[#1E3536]">
                           {plan.price}
                         </span>
                         <span className="text-[13px] text-[#526162]">
                           {plan.period}
                         </span>
                       </div>
+                      <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[#526162] bg-white/60 px-2.5 py-0.5 border border-[#1E3536]/10">
+                        <span>≈ {plan.usdEquivalent}</span>
+                        <span className="text-[#1E3536]/55">· Intl.</span>
+                      </p>
 
                       <ul className="mt-7 space-y-3.5">
                         {plan.features.map((feat) => (

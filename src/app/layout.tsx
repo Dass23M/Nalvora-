@@ -74,7 +74,8 @@ export default function RootLayout({
     url: siteConfig.url,
     telephone: siteConfig.phone,
     email: siteConfig.email,
-    areaServed: "Worldwide",
+    areaServed: ["Sri Lanka", "Worldwide"],
+    priceRange: "LKR 3,000 - 10,000",
     availableService: {
       "@type": "MedicalTherapy",
       name: "Online Counseling & Mental Health Care",
