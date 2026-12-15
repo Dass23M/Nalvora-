@@ -34,8 +34,6 @@ async function MessagesContent() {
   return <MessagesManager initialItems={serialized} />;
 }
 
-export const instant = false;
-
 export default function AdminMessagesPage() {
   return (
     <AdminShell

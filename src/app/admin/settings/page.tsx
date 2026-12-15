@@ -16,8 +16,6 @@ async function SettingsContent() {
   return <SettingsManager initialSettings={settings} />;
 }
 
-export const instant = false;
-
 export default function AdminSettingsPage() {
   return (
     <AdminShell

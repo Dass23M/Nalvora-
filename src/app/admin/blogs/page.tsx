@@ -16,8 +16,6 @@ async function BlogsContent() {
   return <BlogsManager initialPosts={posts} />;
 }
 
-export const instant = false;
-
 export default function AdminBlogsPage() {
   return (
     <AdminShell

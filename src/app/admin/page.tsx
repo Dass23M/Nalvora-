@@ -187,8 +187,6 @@ async function DashboardContent() {
   );
 }
 
-export const instant = false;
-
 export default function AdminDashboardPage() {
   return (
     <AdminShell
