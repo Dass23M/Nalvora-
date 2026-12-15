@@ -1,9 +1,12 @@
-import "dotenv/config";
+import { config as loadEnv } from "dotenv";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { siteConfig } from "../src/data/site";
 import { blogPosts } from "../src/data/blog";
+
+loadEnv({ path: ".env.local" });
+loadEnv();
 
 async function main() {
   const connectionString = process.env.DATABASE_URL;
