@@ -5,7 +5,10 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
-import { blogPosts } from "@/data/blog";
+import {
+  getBlogPostBySlug,
+  getPublishedBlogPosts,
+} from "@/lib/services/blog.service";
 import { siteConfig } from "@/data/site";
 
 interface PageProps {
@@ -13,24 +16,29 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return blogPosts.map((p) => ({ slug: p.slug }));
+  const posts = await getPublishedBlogPosts();
+  return posts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = await getBlogPostBySlug(slug);
   if (!post) return {};
 
+  const title = post.metaTitle || post.title;
+  const description = post.metaDescription || post.excerpt;
+
   return {
-    title: post.title,
-    description: post.excerpt,
+    title,
+    description,
+    keywords: post.focusKeyword ? [post.focusKeyword, post.category] : undefined,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       images: [post.thumbnailLg],
     },
   };
@@ -38,14 +46,14 @@ export async function generateMetadata({
 
 export default async function BlogDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
 
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
+    headline: post.metaTitle || post.title,
+    description: post.metaDescription || post.excerpt,
     image: `${siteConfig.url}${post.thumbnailLg}`,
     author: {
       "@type": "Person",
@@ -86,6 +94,19 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </p>
           </HeroReveal>
 
+          {post.quickAnswer && (
+            <HeroReveal delay={0.08}>
+              <aside className="mt-7 bg-[#FAF5DC] border-l-4 border-[#1E3838] p-5">
+                <p className="text-[11px] tracking-[0.16em] uppercase text-[#1E3838] font-semibold">
+                  KEY TAKEAWAY
+                </p>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#1E3536]">
+                  {post.quickAnswer}
+                </p>
+              </aside>
+            </HeroReveal>
+          )}
+
           <HeroReveal delay={0.1} className="mt-8">
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image
@@ -123,7 +144,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                 READY TO TAKE THE NEXT STEP?
               </h2>
               <p className="mt-1 text-[14px] text-[#526162]">
-                Schedule a confidential session with our clinical team.
+                Schedule a confidential online session with our counseling team.
               </p>
             </div>
             <Link

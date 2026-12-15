@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InquiryMode {
+  CONTACT
+  APPOINTMENT
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  SCHEDULED
+  ARCHIVED
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                   String   @id @default("default")
+  brandName            String   @default("Nalvora")
+  tagline              String   @default("A New Beginning For Change")
+  seoTitle             String   @default("Nalvora — Counseling & Mental Health Care | A New Beginning For Change")
+  seoDescription       String
+  phone                String
+  email                String
+  locationText         String
+  openingHours         Json     // Array<{ label: string; value: string }>
+  socials              Json     // Array<{ label: string; href: string; name: string }>
+  pricingPlans         Json     // Array<{ name: string; price: string; usdEquivalent: string; period: string; features: string[] }>
+  heroSubtitle         String
+  yearsExperience      String   @default("15")
+  aboutBannerHeading   String
+  aboutBannerSub       String
+  aboutBannerBody      String
+  updatedAt            DateTime @updatedAt
+}
+
+model BlogPost {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  category        String
+  author          String
+  readTime        String    @default("5 min read")
+  dateLabel       String
+  excerpt         String
+  paragraphs      Json      // string[]
+  thumbnail       String    @default("/images/home-image-2.jpg")
+  thumbnailLg     String    @default("/images/home-image-2.jpg")
+  contentImage    String?
+  metaTitle       String?
+  metaDescription String?
+  focusKeyword    String?
+  quickAnswer     String?   // AEO 40-60 word direct-answer summary
+  published       Boolean   @default(true)
+  publishedAt     DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+  @@index([category])
+}
+
+model ContactSubmission {
+  id            String        @id @default(cuid())
+  fullName      String
+  email         String
+  phone         String?
+  service       String?
+  preferredDate String?
+  preferredTime String?
+  message       String?
+  mode          InquiryMode   @default(CONTACT)
+  status        InquiryStatus @default(NEW)
+  adminNotes    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([mode, createdAt])
+}

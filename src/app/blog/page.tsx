@@ -4,16 +4,18 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
-import { blogPosts } from "@/data/blog";
+import { getPublishedBlogPosts } from "@/lib/services/blog.service";
 
 export const metadata: Metadata = {
   title: "Mental Health & Wellness Blog",
   description:
-    "Practical insights on mindfulness, nutrition and mental health, healthy relationships, and emotional resilience from our psychologists.",
+    "Practical insights on mindfulness, nutrition and mental health, healthy relationships, and emotional resilience from Nalvora's counselors.",
   alternates: { canonical: "/blog" },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPublishedBlogPosts();
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar variant="white" />
@@ -29,12 +31,12 @@ export default function BlogPage() {
             </h1>
             <p className="mt-4 text-[14.5px] leading-relaxed text-[#526162]">
               Evidence-based reflections and practical tools written by our
-              therapists to support your everyday well-being.
+              counselors to support your everyday well-being.
             </p>
           </HeroReveal>
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((post, idx) => (
+            {posts.map((post, idx) => (
               <FadeUp key={post.slug} delay={idx * 0.04}>
                 <Link
                   href={`/blog/${post.slug}`}

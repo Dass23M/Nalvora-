@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { siteConfig } from "@/data/site";
+import { createSubmission } from "@/lib/services/submission.service";
+import { getSiteSettings } from "@/lib/services/settings.service";
 
 const contactSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name."),
@@ -34,9 +36,22 @@ export async function POST(request: Request) {
     const { fullName, email, phone, service, date, time, message, mode } =
       parsed.data;
 
-    // Optional Resend integration when RESEND_API_KEY is configured in .env.local
+    // 1. Persist to Neon PostgreSQL when DATABASE_URL is configured
+    await createSubmission({
+      fullName,
+      email,
+      phone,
+      service,
+      preferredDate: date,
+      preferredTime: time,
+      message,
+      mode,
+    });
+
+    // 2. Optional Resend email notification when RESEND_API_KEY is configured
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
+      const settings = await getSiteSettings();
       const subject =
         mode === "appointment"
           ? `New Appointment Request from ${fullName}`
@@ -61,7 +76,9 @@ export async function POST(request: Request) {
         },
         body: JSON.stringify({
           from: process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev",
-          to: [process.env.CONTACT_TO_EMAIL || siteConfig.email],
+          to: [
+            process.env.CONTACT_TO_EMAIL || settings.email || siteConfig.email,
+          ],
           reply_to: email,
           subject,
           html,

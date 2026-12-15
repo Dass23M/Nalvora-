@@ -3,11 +3,12 @@ import { siteConfig } from "@/data/site";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/case-studies";
 import { teamMembers } from "@/data/team";
-import { blogPosts } from "@/data/blog";
+import { getPublishedBlogPosts } from "@/lib/services/blog.service";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
-  const lastModified = new Date("2026-12-12T00:00:00Z");
+  const lastModified = new Date("2026-12-15T00:00:00Z");
+  const posts = await getPublishedBlogPosts();
 
   const staticRoutes = [
     "",
@@ -49,9 +50,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const blogRoutes = blogPosts.map((b) => ({
+  const blogRoutes = posts.map((b) => ({
     url: `${baseUrl}/blog/${b.slug}`,
-    lastModified,
+    lastModified: b.updatedAt ?? lastModified,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
