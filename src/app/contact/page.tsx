@@ -6,6 +6,7 @@ import { AppointmentForm } from "@/components/AppointmentForm";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/data/site";
 import { getSiteSettings } from "@/lib/services/settings.service";
+import { buildFaqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -16,8 +17,13 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const settings = await getSiteSettings();
+  const faqJsonLd = buildFaqJsonLd(siteConfig.faqs);
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* Top Gradient Header + Overlapping Contact Layout */}
       <div
         className="pb-20 md:pb-24"

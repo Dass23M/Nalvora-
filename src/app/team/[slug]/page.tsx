@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroReveal } from "@/components/MotionPrimitives";
 import { teamMembers } from "@/data/team";
+import { buildBreadcrumbJsonLd, buildPersonJsonLd } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -39,8 +40,21 @@ export default async function TeamMemberDetailPage({ params }: PageProps) {
   const member = teamMembers.find((m) => m.slug === slug);
   if (!member) notFound();
 
+  const personJsonLd = buildPersonJsonLd(member);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Team", path: "/team" },
+    { name: member.name, path: `/team/${member.slug}` },
+  ]);
+
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([personJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       <Navbar variant="white" />
 
       <main className="flex-1 bg-white py-16 md:py-24">

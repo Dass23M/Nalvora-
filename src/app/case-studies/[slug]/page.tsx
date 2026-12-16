@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
 import { caseStudies } from "@/data/case-studies";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -39,8 +40,18 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
   const cs = caseStudies.find((c) => c.slug === slug);
   if (!cs) notFound();
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Case Studies", path: "/case-studies" },
+    { name: cs.title, path: `/case-studies/${cs.slug}` },
+  ]);
+
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Navbar variant="white" />
 
       <main className="flex-1 bg-white py-16 md:py-24">

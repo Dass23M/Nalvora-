@@ -90,13 +90,21 @@ export default async function RootLayout({
     openingHours: ["Mo-Fr 08:00-19:30", "Sa 08:00-17:30"],
   };
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: settings.brandName,
+    alternateName: settings.tagline,
+    url: siteConfig.url,
+  };
+
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-[#1E3536]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify([organizationJsonLd, websiteJsonLd]),
           }}
         />
         {children}

@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
 import { services } from "@/data/services";
+import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -40,9 +41,21 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   if (!service) notFound();
 
   const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const serviceJsonLd = buildServiceJsonLd(service);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/service" },
+    { name: service.title, path: `/service/${service.slug}` },
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([serviceJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       <Navbar variant="white" />
 
       <main className="flex-1">
