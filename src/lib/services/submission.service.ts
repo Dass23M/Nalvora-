@@ -32,8 +32,23 @@ export async function createSubmission(input: CreateSubmissionInput) {
       message: input.message || null,
       mode: modeEnum,
       status: "NEW",
+      emailSent: false,
     },
   });
+}
+
+export async function markSubmissionEmailSent(id: string) {
+  const prisma = getPrisma();
+  if (!prisma) return;
+
+  try {
+    await prisma.contactSubmission.update({
+      where: { id },
+      data: { emailSent: true },
+    });
+  } catch (err) {
+    console.error("Failed to mark submission emailSent:", err);
+  }
 }
 
 export async function getSubmissionsAdmin(statusFilter?: string) {

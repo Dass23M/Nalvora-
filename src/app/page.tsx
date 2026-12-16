@@ -7,9 +7,10 @@ import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/case-studies";
 import { testimonials } from "@/data/testimonials";
-import { siteConfig } from "@/data/site";
+import { getSiteSettings } from "@/lib/services/settings.service";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const settings = await getSiteSettings();
   const featuredCase1 = caseStudies[0]; // Child counselling
   const featuredCase2 = caseStudies[1]; // Personal growth
   const featuredCase3 = caseStudies[2]; // Mental health
@@ -78,7 +79,7 @@ export default function HomePage() {
 
                 <HeroReveal delay={0.18}>
                   <p className="mt-4 text-white/95 text-[14.5px] sm:text-[15.5px] font-light tracking-wide max-w-md drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
-                    Compassionate online counseling — a new beginning for change.
+                    {settings.heroSubtitle}
                   </p>
                 </HeroReveal>
               </div>
@@ -119,11 +120,11 @@ export default function HomePage() {
               />
             </div>
 
-            {/* Right Column: 15 Years of Experience */}
+            {/* Right Column: Years of Experience */}
             <div className="py-6 lg:pb-16 lg:self-end text-right lg:w-[20%]">
               <HeroReveal delay={0.25}>
                 <p className="font-serif text-[48px] md:text-[58px] xl:text-[64px] leading-none text-[#1E3536]">
-                  15
+                  {settings.yearsExperience}
                 </p>
                 <p className="mt-1.5 text-[11px] tracking-[0.16em] uppercase text-[#1E3536] font-medium">
                   YEARS OF EXPERIENCE
@@ -339,9 +340,7 @@ export default function HomePage() {
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 relative z-10">
             <FadeUp>
               <h2 className="font-serif text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] uppercase max-w-4xl">
-                A SAFE SPACE FOR HEALING
-                <br />
-                AND LASTING CHANGE
+                {settings.aboutBannerHeading}
               </h2>
             </FadeUp>
 
@@ -360,15 +359,10 @@ export default function HomePage() {
 
               <FadeUp delay={0.2} className="lg:col-span-6 lg:col-start-7">
                 <h3 className="text-[16px] sm:text-[18px] font-medium uppercase leading-relaxed tracking-wide text-white">
-                  CONFIDENTIAL ONLINE COUNSELING BUILT ON EMPATHY, TRUST, AND
-                  EVIDENCE-BASED CARE
+                  {settings.aboutBannerSub}
                 </h3>
                 <p className="mt-5 text-[14px] leading-[1.75] text-white/80">
-                  At Nalvora, you are more than just an appointment – you are
-                  heard, supported, and respected. Whether you&apos;re
-                  navigating anxiety, relationship challenges, family
-                  transitions, or personal growth, our experienced counselors
-                  walk alongside you toward a brighter, healthier chapter.
+                  {settings.aboutBannerBody}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-6">
                   <Link
@@ -464,7 +458,7 @@ export default function HomePage() {
             </FadeUp>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
-              {siteConfig.pricingPlans.map((plan, idx) => (
+              {settings.pricingPlans.map((plan, idx) => (
                 <FadeUp key={plan.name} delay={idx * 0.08}>
                   <div
                     className="p-8 sm:p-10 flex flex-col justify-between h-full"
@@ -567,7 +561,7 @@ export default function HomePage() {
                       OPENING HOURS:
                     </h3>
                     <ul className="mt-3 space-y-2 text-[13.5px] text-[#526162]">
-                      {siteConfig.openingHours.map((item) => (
+                      {settings.openingHours.map((item) => (
                         <li key={item.label}>
                           {item.label} : {item.value}
                         </li>
@@ -582,18 +576,18 @@ export default function HomePage() {
                     <div className="mt-3 space-y-2 text-[13.5px] text-[#526162]">
                       <p>
                         <a
-                          href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                          href={`tel:${settings.phone.replace(/\s+/g, "")}`}
                           className="underline underline-offset-4 hover:text-[#F17C53] transition-colors"
                         >
-                          {siteConfig.phone}
+                          {settings.phone}
                         </a>
                       </p>
                       <p>
                         <a
-                          href={`mailto:${siteConfig.email}`}
+                          href={`mailto:${settings.email}`}
                           className="underline underline-offset-4 hover:text-[#F17C53] transition-colors"
                         >
-                          {siteConfig.email}
+                          {settings.email}
                         </a>
                       </p>
                     </div>
@@ -604,7 +598,7 @@ export default function HomePage() {
                       LOCATION:
                     </h3>
                     <p className="mt-3 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed">
-                      {siteConfig.address}
+                      {settings.locationText}
                     </p>
                   </div>
                 </div>

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { siteSettingsSchema } from "@/lib/validators/admin";
 import {
@@ -34,6 +34,7 @@ export async function PUT(request: Request) {
     }
 
     const updated = await upsertSiteSettings(parsed.data);
+    revalidateTag("site-settings", "max");
     revalidatePath("/", "layout");
     revalidatePath("/about");
     revalidatePath("/contact");

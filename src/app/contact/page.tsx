@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { AppointmentForm } from "@/components/AppointmentForm";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/data/site";
+import { getSiteSettings } from "@/lib/services/settings.service";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
   return (
     <div className="min-h-screen flex flex-col">
       {/* Top Gradient Header + Overlapping Contact Layout */}
@@ -73,7 +75,7 @@ export default function ContactPage() {
                 WHERE TO FIND US
               </h2>
               <p className="mt-3 font-serif text-[17px] leading-relaxed text-[#526162] whitespace-pre-line">
-                {siteConfig.address}
+                {settings.locationText}
               </p>
             </div>
 
@@ -83,10 +85,10 @@ export default function ContactPage() {
               </h2>
               <p className="mt-3">
                 <a
-                  href={`mailto:${siteConfig.email}`}
+                  href={`mailto:${settings.email}`}
                   className="font-serif text-[17px] text-[#526162] underline underline-offset-4 hover:text-[#F17C53] transition-colors break-all"
                 >
-                  {siteConfig.email}
+                  {settings.email}
                 </a>
               </p>
             </div>
@@ -97,22 +99,22 @@ export default function ContactPage() {
               </h2>
               <p className="mt-3">
                 <a
-                  href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                  href={`tel:${settings.phone.replace(/\s+/g, "")}`}
                   className="font-serif text-[17px] text-[#526162] underline underline-offset-4 hover:text-[#F17C53] transition-colors"
                 >
-                  {siteConfig.phone}
+                  {settings.phone}
                 </a>
               </p>
             </div>
 
             <div className="py-6 lg:py-2 px-6">
-              {siteConfig.socials.length > 0 ? (
+              {settings.socials.length > 0 ? (
                 <>
                   <h2 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#1E3536]">
                     CONNECT WITH US
                   </h2>
                   <div className="mt-3 flex items-center justify-center gap-6">
-                    {siteConfig.socials.map((soc) => (
+                    {settings.socials.map((soc) => (
                       <a
                         key={soc.label}
                         href={soc.href}
@@ -132,9 +134,9 @@ export default function ContactPage() {
                     OPENING HOURS
                   </h2>
                   <p className="mt-3 font-serif text-[16px] leading-relaxed text-[#526162]">
-                    Mon–Fri: 8:00 – 19:30
-                    <br />
-                    Sat: 8:00 – 17:30 · Sun: Closed
+                    {settings.openingHours
+                      .map((h) => `${h.label}: ${h.value}`)
+                      .join(" · ")}
                   </p>
                 </>
               )}

@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getPrisma } from "@/lib/db";
 import { siteConfig } from "@/data/site";
 
@@ -47,7 +48,7 @@ export const defaultDynamicSettings: DynamicSiteSettings = {
     "At Nalvora, you are more than just an appointment – you are heard, supported, and respected. Whether you're navigating anxiety, relationship challenges, family transitions, or personal growth, our experienced counselors walk alongside you toward a brighter, healthier chapter.",
 };
 
-export async function getSiteSettings(): Promise<DynamicSiteSettings> {
+async function fetchSiteSettingsUncached(): Promise<DynamicSiteSettings> {
   const prisma = getPrisma();
   if (!prisma) {
     return defaultDynamicSettings;
@@ -85,10 +86,20 @@ export async function getSiteSettings(): Promise<DynamicSiteSettings> {
       aboutBannerSub: row.aboutBannerSub,
       aboutBannerBody: row.aboutBannerBody,
     };
-  } catch {
+  } catch (err) {
+    console.error("Failed to fetch site settings from DB:", err);
     return defaultDynamicSettings;
   }
 }
+
+export const getSiteSettings = unstable_cache(
+  fetchSiteSettingsUncached,
+  ["site-settings"],
+  {
+    tags: ["site-settings"],
+    revalidate: 300,
+  }
+);
 
 export async function upsertSiteSettings(data: DynamicSiteSettings) {
   const prisma = getPrisma();

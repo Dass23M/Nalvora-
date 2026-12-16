@@ -12,10 +12,20 @@ export interface AdminSessionPayload {
 }
 
 function getSecretKey(): Uint8Array {
-  const secret =
-    process.env.AUTH_SECRET ||
-    process.env.NEXTAUTH_SECRET ||
-    "nalvora-dev-fallback-secret-change-in-production-32chars";
+  const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
+  if (!secret || secret.length < 32) {
+    if (
+      process.env.NODE_ENV === "production" &&
+      process.env.NEXT_PHASE !== "phase-production-build"
+    ) {
+      throw new Error(
+        "AUTH_SECRET (minimum 32 characters) must be configured in production."
+      );
+    }
+    return new TextEncoder().encode(
+      "nalvora-dev-only-fallback-secret-change-in-production"
+    );
+  }
   return new TextEncoder().encode(secret);
 }
 

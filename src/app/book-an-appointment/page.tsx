@@ -4,7 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AppointmentForm } from "@/components/AppointmentForm";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
-import { siteConfig } from "@/data/site";
+import { getSiteSettings } from "@/lib/services/settings.service";
 
 export const metadata: Metadata = {
   title: "Book an Appointment",
@@ -37,7 +37,8 @@ const methodSteps = [
   },
 ];
 
-export default function BookAppointmentPage() {
+export default async function BookAppointmentPage() {
+  const settings = await getSiteSettings();
   return (
     <div className="min-h-screen flex flex-col">
       {/* Top Gradient Header + Form */}
@@ -109,7 +110,7 @@ export default function BookAppointmentPage() {
                   OPENING HOURS:
                 </h3>
                 <ul className="mt-3 space-y-2 text-[13.5px] text-[#526162]">
-                  {siteConfig.openingHours.map((item) => (
+                  {settings.openingHours.map((item) => (
                     <li key={item.label}>
                       {item.label} : {item.value}
                     </li>
@@ -124,18 +125,18 @@ export default function BookAppointmentPage() {
                 <div className="mt-3 space-y-2 text-[13.5px] text-[#526162]">
                   <p>
                     <a
-                      href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                      href={`tel:${settings.phone.replace(/\s+/g, "")}`}
                       className="underline underline-offset-4 hover:text-[#F17C53] transition-colors"
                     >
-                      {siteConfig.phone}
+                      {settings.phone}
                     </a>
                   </p>
                   <p>
                     <a
-                      href={`mailto:${siteConfig.email}`}
+                      href={`mailto:${settings.email}`}
                       className="underline underline-offset-4 hover:text-[#F17C53] transition-colors"
                     >
-                      {siteConfig.email}
+                      {settings.email}
                     </a>
                   </p>
                 </div>
@@ -146,7 +147,7 @@ export default function BookAppointmentPage() {
                   LOCATION:
                 </h3>
                 <p className="mt-3 text-[13.5px] text-[#526162] whitespace-pre-line leading-relaxed">
-                  {siteConfig.address}
+                  {settings.locationText}
                 </p>
               </div>
             </div>
