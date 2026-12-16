@@ -6,6 +6,7 @@ import {
   markSubmissionEmailSent,
 } from "@/lib/services/submission.service";
 import { getSiteSettings } from "@/lib/services/settings.service";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const contactSchema = z.object({
   fullName: z
@@ -29,6 +30,7 @@ const contactSchema = z.object({
     .optional(),
   mode: z.enum(["contact", "appointment"]).default("contact"),
   website: z.string().max(200).optional(), // honeypot
+  turnstileToken: z.string().max(2048).optional(),
 });
 
 function escapeHtml(value: string): string {
@@ -42,6 +44,26 @@ function escapeHtml(value: string): string {
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const rate = await checkRateLimit({
+      key: `rl:contact:${ip}`,
+      limit: 10,
+      windowSeconds: 900,
+    });
+
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "Too many requests. Please wait a few minutes before submitting again.",
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rate.retryAfterSeconds) },
+        }
+      );
+    }
+
     const body = await request.json();
     const parsed = contactSchema.safeParse(body);
 
@@ -55,6 +77,39 @@ export async function POST(request: Request) {
     // Honeypot check: silently succeed for bots without processing
     if (parsed.data.website && parsed.data.website.length > 0) {
       return NextResponse.json({ ok: true });
+    }
+
+    // Optional Cloudflare Turnstile verification when TURNSTILE_SECRET_KEY is configured
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim();
+    if (turnstileSecret) {
+      const token = parsed.data.turnstileToken;
+      if (!token) {
+        return NextResponse.json(
+          { error: "Please complete the human verification check." },
+          { status: 400 }
+        );
+      }
+
+      const verifyRes = await fetch(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            secret: turnstileSecret,
+            response: token,
+            remoteip: ip,
+          }),
+        }
+      );
+
+      const verifyData = (await verifyRes.json()) as { success?: boolean };
+      if (!verifyData.success) {
+        return NextResponse.json(
+          { error: "Human verification failed. Please try again." },
+          { status: 400 }
+        );
+      }
     }
 
     const { fullName, email, phone, service, date, time, message, mode } =

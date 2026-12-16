@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import Script from "next/script";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { services } from "@/data/services";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 interface AppointmentFormProps {
   mode?: "contact" | "appointment";
@@ -29,6 +32,38 @@ export function AppointmentForm({
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !turnstileRef.current) return;
+    const win = window as unknown as {
+      turnstile?: {
+        render: (
+          el: HTMLElement,
+          opts: {
+            sitekey: string;
+            callback: (token: string) => void;
+            "expired-callback": () => void;
+          }
+        ) => string;
+      };
+    };
+
+    const tryRender = () => {
+      if (win.turnstile && turnstileRef.current && !turnstileRef.current.hasChildNodes()) {
+        win.turnstile.render(turnstileRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: (token) => setTurnstileToken(token),
+          "expired-callback": () => setTurnstileToken(""),
+        });
+      }
+    };
+
+    tryRender();
+    const timer = setInterval(tryRender, 500);
+    return () => clearInterval(timer);
+  }, [status]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +74,11 @@ export function AppointmentForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, mode }),
+        body: JSON.stringify({
+          ...formData,
+          mode,
+          ...(TURNSTILE_SITE_KEY ? { turnstileToken } : {}),
+        }),
       });
 
       const data = await res.json();
@@ -251,6 +290,16 @@ export function AppointmentForm({
           className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] placeholder:text-black/35 focus:outline-none focus:border-[#F17C53] transition-colors resize-y"
         />
       </div>
+
+      {TURNSTILE_SITE_KEY && (
+        <>
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+            strategy="afterInteractive"
+          />
+          <div ref={turnstileRef} />
+        </>
+      )}
 
       {status === "error" && (
         <p role="alert" className="text-xs text-red-600">

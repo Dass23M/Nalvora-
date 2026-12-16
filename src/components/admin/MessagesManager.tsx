@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, Search, Trash2, CheckCircle2 } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  Search,
+  Trash2,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 export interface SubmissionItem {
   id: string;
@@ -14,6 +22,7 @@ export interface SubmissionItem {
   message: string | null;
   mode: "CONTACT" | "APPOINTMENT";
   status: "NEW" | "CONTACTED" | "SCHEDULED" | "ARCHIVED";
+  emailSent: boolean;
   adminNotes: string | null;
   createdAt: string;
 }
@@ -27,12 +36,21 @@ const statuses: SubmissionItem["status"][] = [
 
 export function MessagesManager({
   initialItems,
+  initialTotal,
+  initialTotalPages,
 }: {
   initialItems: SubmissionItem[];
+  initialTotal: number;
+  initialTotalPages: number;
 }) {
   const [items, setItems] = useState<SubmissionItem[]>(initialItems);
   const [filter, setFilter] = useState<string>("ALL");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(initialTotal);
+  const [totalPages, setTotalPages] = useState(initialTotalPages);
+  const [loadingList, setLoadingList] = useState(false);
+
   const [selected, setSelected] = useState<SubmissionItem | null>(
     initialItems[0] ?? null
   );
@@ -43,16 +61,36 @@ export function MessagesManager({
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState("");
 
-  const filtered = items.filter((item) => {
-    const matchesStatus = filter === "ALL" || item.status === filter;
-    const q = query.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      item.fullName.toLowerCase().includes(q) ||
-      item.email.toLowerCase().includes(q) ||
-      (item.service || "").toLowerCase().includes(q);
-    return matchesStatus && matchesQuery;
-  });
+  const fetchPage = async (
+    nextPage: number,
+    nextFilter = filter,
+    nextQuery = query
+  ) => {
+    setLoadingList(true);
+    try {
+      const params = new URLSearchParams({
+        page: String(nextPage),
+        pageSize: "15",
+      });
+      if (nextFilter !== "ALL") params.set("status", nextFilter);
+      if (nextQuery.trim()) params.set("q", nextQuery.trim());
+
+      const res = await fetch(`/api/admin/submissions?${params.toString()}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      setItems(data.submissions || []);
+      setPage(data.page || 1);
+      setTotal(data.total || 0);
+      setTotalPages(data.totalPages || 1);
+
+      const first = (data.submissions || [])[0] ?? null;
+      setSelected(first);
+      setNotes(first?.adminNotes || "");
+      setStatus(first?.status || "NEW");
+    } finally {
+      setLoadingList(false);
+    }
+  };
 
   const handleSelect = (item: SubmissionItem) => {
     setSelected(item);
@@ -98,13 +136,7 @@ export function MessagesManager({
       method: "DELETE",
     });
     if (res.ok) {
-      const remaining = items.filter((it) => it.id !== id);
-      setItems(remaining);
-      if (selected?.id === id) {
-        setSelected(remaining[0] ?? null);
-        setNotes(remaining[0]?.adminNotes || "");
-        setStatus(remaining[0]?.status || "NEW");
-      }
+      await fetchPage(page);
     }
   };
 
@@ -117,7 +149,10 @@ export function MessagesManager({
             <button
               key={st}
               type="button"
-              onClick={() => setFilter(st)}
+              onClick={() => {
+                setFilter(st);
+                void fetchPage(1, st, query);
+              }}
               className={`px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 filter === st
                   ? "bg-[#1E3838] text-white"
@@ -129,55 +164,91 @@ export function MessagesManager({
           ))}
         </div>
 
-        <div className="relative w-full md:w-72">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void fetchPage(1, filter, query);
+          }}
+          className="relative w-full md:w-72"
+        >
           <Search className="w-4 h-4 text-[#526162] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search name, email, service..."
+            placeholder="Search name, email, service (Enter)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full border border-black/15 pl-9 pr-3 py-2 text-xs text-[#1E3536] focus:outline-none focus:border-[#F17C53]"
           />
-        </div>
+        </form>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left List */}
-        <div className="lg:col-span-5 bg-white border border-black/10 divide-y divide-black/10 max-h-[650px] overflow-y-auto">
-          {filtered.length === 0 ? (
-            <p className="p-6 text-sm text-[#526162]">
-              No matching client inquiries found.
-            </p>
-          ) : (
-            filtered.map((item) => (
+        {/* Left List + Pagination */}
+        <div className="lg:col-span-5 bg-white border border-black/10 flex flex-col">
+          <div className="divide-y divide-black/10 max-h-[600px] overflow-y-auto">
+            {loadingList ? (
+              <p className="p-6 text-sm text-[#526162]">Loading inquiries...</p>
+            ) : items.length === 0 ? (
+              <p className="p-6 text-sm text-[#526162]">
+                No matching client inquiries found.
+              </p>
+            ) : (
+              items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelect(item)}
+                  className={`w-full text-left p-4 transition-colors cursor-pointer ${
+                    selected?.id === item.id
+                      ? "bg-[#FCE1D6]/50 border-l-4 border-[#F17C53]"
+                      : "hover:bg-[#FAF5DC]/40"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-sm text-[#1E3536]">
+                      {item.fullName}
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 bg-[#FAF5DC] text-[#1E3536] uppercase font-medium">
+                      {item.status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#526162] mt-0.5">{item.email}</p>
+                  <div className="mt-2 flex items-center justify-between text-[11px] text-[#526162]">
+                    <span>{item.service || item.mode}</span>
+                    <span>
+                      {new Date(item.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+                </button>
+              ))
+            )}
+          </div>
+
+          <div className="px-4 py-3 border-t border-black/10 flex items-center justify-between text-xs text-[#526162]">
+            <span>
+              {total} total · Page {page}/{totalPages}
+            </span>
+            <div className="flex items-center gap-2">
               <button
-                key={item.id}
                 type="button"
-                onClick={() => handleSelect(item)}
-                className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                  selected?.id === item.id
-                    ? "bg-[#FCE1D6]/50 border-l-4 border-[#F17C53]"
-                    : "hover:bg-[#FAF5DC]/40"
-                }`}
+                disabled={page <= 1 || loadingList}
+                onClick={() => void fetchPage(page - 1)}
+                className="p-1.5 border border-black/15 disabled:opacity-40 cursor-pointer"
+                aria-label="Previous page"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-sm text-[#1E3536]">
-                    {item.fullName}
-                  </span>
-                  <span className="text-[10px] px-2 py-0.5 bg-[#FAF5DC] text-[#1E3536] uppercase font-medium">
-                    {item.status}
-                  </span>
-                </div>
-                <p className="text-xs text-[#526162] mt-0.5">{item.email}</p>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#526162]">
-                  <span>{item.service || item.mode}</span>
-                  <span>
-                    {new Date(item.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
+                <ChevronLeft className="w-3.5 h-3.5" />
               </button>
-            ))
-          )}
+              <button
+                type="button"
+                disabled={page >= totalPages || loadingList}
+                onClick={() => void fetchPage(page + 1)}
+                className="p-1.5 border border-black/15 disabled:opacity-40 cursor-pointer"
+                aria-label="Next page"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Right Detail Panel */}
@@ -190,9 +261,14 @@ export function MessagesManager({
             <div className="space-y-6">
               <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-4">
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-[#F17C53] font-medium">
-                    {selected.mode} REQUEST
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-[11px] uppercase tracking-wider text-[#F17C53] font-medium">
+                      {selected.mode} REQUEST
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 bg-[#FAF5DC] text-[#526162]">
+                      {selected.emailSent ? "Email Sent" : "DB Saved"}
+                    </span>
+                  </div>
                   <h2 className="font-serif text-2xl text-[#1E3536] mt-1">
                     {selected.fullName}
                   </h2>
@@ -251,7 +327,9 @@ export function MessagesManager({
                     <p className="text-xs text-[#526162]">Preferred Slot</p>
                     <p className="text-[#1E3536] mt-0.5">
                       {selected.preferredDate || "—"}{" "}
-                      {selected.preferredTime ? `at ${selected.preferredTime}` : ""}
+                      {selected.preferredTime
+                        ? `at ${selected.preferredTime}`
+                        : ""}
                     </p>
                   </div>
                 )}

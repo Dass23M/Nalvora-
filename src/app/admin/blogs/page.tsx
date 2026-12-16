@@ -1,30 +1,28 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { connection } from "next/server";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { BlogsManager } from "@/components/admin/BlogsManager";
-import { getAllBlogPostsAdmin } from "@/lib/services/blog.service";
+import { getBlogPostsAdminPaginated } from "@/lib/services/blog.service";
 
 export const metadata: Metadata = {
   title: "Blog & SEO Manager | Nalvora Admin",
   robots: { index: false, follow: false },
 };
 
-async function BlogsContent() {
+export default async function AdminBlogsPage() {
   await connection();
-  const posts = await getAllBlogPostsAdmin();
-  return <BlogsManager initialPosts={posts} />;
-}
+  const result = await getBlogPostsAdminPaginated({ page: 1, pageSize: 12 });
 
-export default function AdminBlogsPage() {
   return (
     <AdminShell
       title="Blog & SEO Manager"
       subtitle="Create, edit, and optimize counseling articles for Google Search and AI engines."
     >
-      <Suspense fallback={<p className="text-sm text-[#526162]">Loading articles...</p>}>
-        <BlogsContent />
-      </Suspense>
+      <BlogsManager
+        initialPosts={result.items}
+        initialTotal={result.total}
+        initialTotalPages={result.totalPages}
+      />
     </AdminShell>
   );
 }

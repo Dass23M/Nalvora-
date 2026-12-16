@@ -3,16 +3,26 @@ import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
 import { blogPostSchema } from "@/lib/validators/admin";
-import { getAllBlogPostsAdmin } from "@/lib/services/blog.service";
+import { getBlogPostsAdminPaginated } from "@/lib/services/blog.service";
 
-export async function GET() {
+export async function GET(request: Request) {
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const posts = await getAllBlogPostsAdmin();
-  return NextResponse.json({ posts });
+  const { searchParams } = new URL(request.url);
+  const page = Number(searchParams.get("page") ?? "1") || 1;
+  const pageSize = Number(searchParams.get("pageSize") ?? "12") || 12;
+
+  const result = await getBlogPostsAdminPaginated({ page, pageSize });
+  return NextResponse.json({
+    posts: result.items,
+    total: result.total,
+    page: result.page,
+    pageSize: result.pageSize,
+    totalPages: result.totalPages,
+  });
 }
 
 export async function POST(request: Request) {

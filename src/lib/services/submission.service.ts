@@ -69,7 +69,65 @@ export async function getSubmissionsAdmin(statusFilter?: string) {
   return prisma.contactSubmission.findMany({
     where,
     orderBy: { createdAt: "desc" },
+    take: 50,
   });
+}
+
+export async function getSubmissionsPaginated(params: {
+  status?: string;
+  query?: string;
+  page?: number;
+  pageSize?: number;
+}) {
+  const page = Math.max(1, params.page ?? 1);
+  const pageSize = Math.min(50, Math.max(1, params.pageSize ?? 15));
+
+  const prisma = getPrisma();
+  if (!prisma) {
+    return { items: [], total: 0, page, pageSize, totalPages: 1 };
+  }
+
+  const validStatuses: InquiryStatus[] = [
+    "NEW",
+    "CONTACTED",
+    "SCHEDULED",
+    "ARCHIVED",
+  ];
+  const statusWhere =
+    params.status && validStatuses.includes(params.status as InquiryStatus)
+      ? { status: params.status as InquiryStatus }
+      : {};
+
+  const q = params.query?.trim();
+  const searchWhere = q
+    ? {
+        OR: [
+          { fullName: { contains: q, mode: "insensitive" as const } },
+          { email: { contains: q, mode: "insensitive" as const } },
+          { service: { contains: q, mode: "insensitive" as const } },
+        ],
+      }
+    : {};
+
+  const where = { ...statusWhere, ...searchWhere };
+
+  const [items, total] = await Promise.all([
+    prisma.contactSubmission.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+    }),
+    prisma.contactSubmission.count({ where }),
+  ]);
+
+  return {
+    items,
+    total,
+    page,
+    pageSize,
+    totalPages: Math.max(1, Math.ceil(total / pageSize)),
+  };
 }
 
 export async function getDashboardStats() {

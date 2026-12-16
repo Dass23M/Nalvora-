@@ -108,14 +108,38 @@ export async function getBlogPostBySlug(
 }
 
 export async function getAllBlogPostsAdmin(): Promise<BlogPostRecord[]> {
+  const { items } = await getBlogPostsAdminPaginated({ page: 1, pageSize: 50 });
+  return items;
+}
+
+export async function getBlogPostsAdminPaginated(params: {
+  page?: number;
+  pageSize?: number;
+}) {
+  const page = Math.max(1, params.page ?? 1);
+  const pageSize = Math.min(50, Math.max(1, params.pageSize ?? 12));
+
   const prisma = getPrisma();
-  if (!prisma) return [];
+  if (!prisma) {
+    return {
+      items: [] as BlogPostRecord[],
+      total: 0,
+      page,
+      pageSize,
+      totalPages: 1,
+    };
+  }
 
-  const rows = await prisma.blogPost.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  const [rows, total] = await Promise.all([
+    prisma.blogPost.findMany({
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+    }),
+    prisma.blogPost.count(),
+  ]);
 
-  return rows.map((row) => ({
+  const items: BlogPostRecord[] = rows.map((row) => ({
     id: row.id,
     slug: row.slug,
     title: row.title,
@@ -137,4 +161,12 @@ export async function getAllBlogPostsAdmin(): Promise<BlogPostRecord[]> {
     published: row.published,
     updatedAt: row.updatedAt,
   }));
+
+  return {
+    items,
+    total,
+    page,
+    pageSize,
+    totalPages: Math.max(1, Math.ceil(total / pageSize)),
+  };
 }

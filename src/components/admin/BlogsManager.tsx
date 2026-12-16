@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Pencil, Trash2, CheckCircle2, Globe } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  CheckCircle2,
+  Globe,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import type { BlogPostRecord } from "@/lib/services/blog.service";
 
 interface EditorState {
@@ -52,14 +60,37 @@ function toSlug(val: string) {
 
 export function BlogsManager({
   initialPosts,
+  initialTotal,
+  initialTotalPages,
 }: {
   initialPosts: BlogPostRecord[];
+  initialTotal: number;
+  initialTotalPages: number;
 }) {
   const [posts, setPosts] = useState<BlogPostRecord[]>(initialPosts);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(initialTotal);
+  const [totalPages, setTotalPages] = useState(initialTotalPages);
+  const [loadingList, setLoadingList] = useState(false);
   const [editing, setEditing] = useState<EditorState | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  const fetchBlogPage = async (nextPage: number) => {
+    setLoadingList(true);
+    try {
+      const res = await fetch(`/api/admin/blogs?page=${nextPage}&pageSize=12`);
+      if (!res.ok) return;
+      const data = await res.json();
+      setPosts(data.posts || []);
+      setPage(data.page || 1);
+      setTotal(data.total || 0);
+      setTotalPages(data.totalPages || 1);
+    } finally {
+      setLoadingList(false);
+    }
+  };
 
   const startEdit = (post: BlogPostRecord) => {
     setError("");
@@ -454,7 +485,7 @@ export function BlogsManager({
           </span>
         ) : (
           <p className="text-xs text-[#526162]">
-            {posts.length} articles in database
+            {total} articles in database · Page {page}/{totalPages}
           </p>
         )}
 
@@ -526,6 +557,34 @@ export function BlogsManager({
           ))
         )}
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between text-xs text-[#526162] bg-white border border-black/10 px-5 py-3">
+          <span>
+            Showing page {page} of {totalPages} ({total} total)
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={page <= 1 || loadingList}
+              onClick={() => void fetchBlogPage(page - 1)}
+              className="p-1.5 border border-black/15 disabled:opacity-40 cursor-pointer"
+              aria-label="Previous blog page"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              disabled={page >= totalPages || loadingList}
+              onClick={() => void fetchBlogPage(page + 1)}
+              className="p-1.5 border border-black/15 disabled:opacity-40 cursor-pointer"
+              aria-label="Next blog page"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

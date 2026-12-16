@@ -7,9 +7,29 @@ import {
   signAdminToken,
 } from "@/lib/auth";
 import { loginSchema } from "@/lib/validators/admin";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const rate = await checkRateLimit({
+      key: `rl:admin-login:${ip}`,
+      limit: 5,
+      windowSeconds: 900,
+    });
+
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "Too many login attempts. Please wait a few minutes and try again.",
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rate.retryAfterSeconds) },
+        }
+      );
+    }
     const body = await request.json();
     const parsed = loginSchema.safeParse(body);
 
