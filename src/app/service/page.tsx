@@ -40,14 +40,14 @@ export default function ServicesPage() {
               </p>
             </HeroReveal>
 
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 lg:gap-y-20">
               {services.map((service, idx) => (
-                <FadeUp key={service.slug} delay={idx * 0.05}>
+                <FadeUp key={service.slug} delay={idx * 0.05} className="h-full">
                   <Link
                     href={`/service/${service.slug}`}
-                    className="group block h-full"
+                    className="group flex flex-col h-full"
                   >
-                    <div className="mx-5 -mb-12 relative z-10 overflow-hidden aspect-[3/2] shadow-sm">
+                    <div className="mx-5 -mb-12 relative z-10 shrink-0 overflow-hidden aspect-[3/2] shadow-sm">
                       <Image
                         src={service.thumbnail}
                         alt={service.title}
@@ -56,7 +56,7 @@ export default function ServicesPage() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <div className="bg-white pt-18 pb-10 px-6 text-center h-[calc(100%-5rem)] flex flex-col items-center transition-shadow duration-300 group-hover:shadow-md">
+                    <div className="bg-white pt-18 pb-10 px-6 text-center flex-1 flex flex-col items-center transition-shadow duration-300 group-hover:shadow-md">
                       <Image
                         src={service.icon}
                         alt=""
