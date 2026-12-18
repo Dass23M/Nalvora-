@@ -48,15 +48,19 @@ export default async function HomePage() {
           />
 
           {/* Full-Height Center-Right Hero Portrait (Flush Top to Bottom on Desktop) */}
-          <div className="hidden lg:block absolute inset-y-0 left-[27.8%] w-[51.2%] z-10">
+          <div className="hidden lg:block absolute inset-y-0 left-[27.8%] w-[51.2%] z-10 overflow-hidden">
             <Image
-              src="/images/pexels-mikhail-nilov-6968241.jpg"
-              alt="Thoughtful woman resting peacefully in a calm therapy setting"
+              src="/images/nalvora-hero-counseling.jpg"
+              alt="Calm woman sitting on a green sofa ready for online counseling at Nalvora"
               fill
               priority
               quality={95}
               sizes="52vw"
-              className="object-cover object-[50%_20%]"
+              className="object-cover object-[48%_20%]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#223E3F]/55 via-[#223E3F]/15 to-transparent"
             />
           </div>
 
@@ -110,15 +114,15 @@ export default async function HomePage() {
             </div>
 
             {/* Mobile/Tablet Hero Portrait */}
-            <div className="lg:hidden relative w-full aspect-[4/4.2] my-2">
+            <div className="lg:hidden relative w-full aspect-[4/3.6] my-2 overflow-hidden">
               <Image
-                src="/images/pexels-mikhail-nilov-6968241.jpg"
-                alt="Thoughtful woman resting peacefully in a calm therapy setting"
+                src="/images/nalvora-hero-counseling.jpg"
+                alt="Calm woman sitting on a green sofa ready for online counseling at Nalvora"
                 fill
                 priority
                 quality={95}
                 sizes="100vw"
-                className="object-cover object-[50%_20%]"
+                className="object-cover object-[48%_20%]"
               />
             </div>
 
