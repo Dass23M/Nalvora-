@@ -127,14 +127,22 @@ export default async function HomePage() {
             </div>
 
             {/* Right Column: Years of Experience */}
-            <div className="py-6 lg:pb-16 lg:self-end text-right lg:w-[20%]">
+            <div className="py-6 lg:pb-32 xl:pb-36 lg:pr-2 lg:self-end flex justify-end lg:w-[20%]">
               <HeroReveal delay={0.25}>
-                <p className="font-serif text-[48px] md:text-[58px] xl:text-[64px] leading-none text-[#1E3536]">
-                  {settings.yearsExperience}
-                </p>
-                <p className="mt-1.5 text-[11px] tracking-[0.16em] uppercase text-[#1E3536] font-medium">
-                  YEARS OF EXPERIENCE
-                </p>
+                <div className="inline-flex flex-col items-end text-right">
+                  <p className="font-serif text-[56px] md:text-[68px] xl:text-[78px] leading-[0.92] tracking-tight tabular-nums text-[#1E3536]">
+                    {settings.yearsExperience}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="w-10 h-px bg-[#1E3536]/40 my-2.5"
+                  />
+                  <p className="text-[11px] sm:text-[12px] tracking-[0.2em] leading-[1.45] uppercase text-[#1E3536] font-medium">
+                    YEARS OF
+                    <br />
+                    EXPERIENCE
+                  </p>
+                </div>
               </HeroReveal>
             </div>
           </div>
