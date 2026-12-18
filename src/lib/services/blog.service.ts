@@ -14,8 +14,10 @@ export interface BlogPostRecord extends BlogPost {
 function mapStaticPost(post: BlogPost): BlogPostRecord {
   return {
     ...post,
-    metaTitle: post.title,
-    metaDescription: post.excerpt,
+    metaTitle: post.metaTitle ?? post.title,
+    metaDescription: post.metaDescription ?? post.excerpt,
+    focusKeyword: post.focusKeyword ?? null,
+    quickAnswer: post.quickAnswer ?? null,
     published: true,
   };
 }

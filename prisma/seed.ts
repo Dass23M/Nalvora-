@@ -64,11 +64,42 @@ async function main() {
       },
     });
 
-    // 3. Seed existing BlogPosts
+    // 3. Remove legacy template blogs and upsert new Nalvora SEO/AEO/GEO BlogPosts
+    const legacyTemplateSlugs = [
+      "tips-for-finding-calm-in-everyday-life-through-mindfulness",
+      "the-connection-between-nutrition-and-mental-health",
+      "communication-skills-for-building-healthy-relationships",
+      "practices-for-nurturing-your-mind-body-and-spirit",
+      "strategies-for-adapting-to-major-life-transitions",
+      "enhancing-your-relationship-with-food-and-nutrition",
+      "techniques-for-cultivating-creativity-and-innovation",
+      "tips-and-strategies-for-boosting-productivity",
+    ];
+
+    await prisma.blogPost.deleteMany({
+      where: { slug: { in: legacyTemplateSlugs } },
+    });
+
     for (const post of blogPosts) {
       await prisma.blogPost.upsert({
         where: { slug: post.slug },
-        update: {},
+        update: {
+          title: post.title,
+          category: post.category,
+          author: post.author,
+          readTime: post.readTime,
+          dateLabel: post.date,
+          excerpt: post.excerpt,
+          paragraphs: post.paragraphs,
+          thumbnail: post.thumbnail,
+          thumbnailLg: post.thumbnailLg,
+          contentImage: post.contentImage ?? null,
+          metaTitle: post.metaTitle ?? post.title,
+          metaDescription: post.metaDescription ?? post.excerpt,
+          focusKeyword: post.focusKeyword ?? null,
+          quickAnswer: post.quickAnswer ?? null,
+          published: true,
+        },
         create: {
           slug: post.slug,
           title: post.title,
@@ -81,8 +112,10 @@ async function main() {
           thumbnail: post.thumbnail,
           thumbnailLg: post.thumbnailLg,
           contentImage: post.contentImage ?? null,
-          metaTitle: post.title,
-          metaDescription: post.excerpt,
+          metaTitle: post.metaTitle ?? post.title,
+          metaDescription: post.metaDescription ?? post.excerpt,
+          focusKeyword: post.focusKeyword ?? null,
+          quickAnswer: post.quickAnswer ?? null,
           published: true,
         },
       });
