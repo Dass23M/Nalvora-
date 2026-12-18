@@ -50,12 +50,13 @@ export default async function HomePage() {
           {/* Full-Height Center-Right Hero Portrait (Flush Top to Bottom on Desktop) */}
           <div className="hidden lg:block absolute inset-y-0 left-[27.8%] w-[51.2%] z-10">
             <Image
-              src="/images/home-image.jpg"
-              alt="Calm woman sitting on a sofa in a warm therapy room"
+              src="/images/pexels-mikhail-nilov-6968241.jpg"
+              alt="Thoughtful woman resting peacefully in a calm therapy setting"
               fill
               priority
+              quality={95}
               sizes="52vw"
-              className="object-cover object-top"
+              className="object-cover object-[50%_20%]"
             />
           </div>
 
@@ -111,12 +112,13 @@ export default async function HomePage() {
             {/* Mobile/Tablet Hero Portrait */}
             <div className="lg:hidden relative w-full aspect-[4/4.2] my-2">
               <Image
-                src="/images/home-image.jpg"
-                alt="Calm woman sitting on a sofa in a warm therapy room"
+                src="/images/pexels-mikhail-nilov-6968241.jpg"
+                alt="Thoughtful woman resting peacefully in a calm therapy setting"
                 fill
                 priority
+                quality={95}
                 sizes="100vw"
-                className="object-cover object-top"
+                className="object-cover object-[50%_20%]"
               />
             </div>
 
