@@ -65,11 +65,11 @@ export default async function HomePage() {
           </div>
 
           <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 relative z-20 flex flex-col lg:flex-row justify-between">
-            {/* Left Overlay Copy + Scroll Down */}
-            <div className="pt-10 pb-8 lg:py-14 flex flex-col justify-between lg:w-[48%]">
-              <div className="lg:mt-14 xl:mt-16">
+            {/* Left Overlay Copy + Scroll Down (Desktop) */}
+            <div className="pt-9 pb-5 sm:pt-12 sm:pb-6 lg:py-14 flex flex-col justify-between lg:w-[48%]">
+              <div className="lg:mt-14 xl:mt-16 text-center lg:text-left">
                 <HeroReveal delay={0.05}>
-                  <h1 className="font-serif text-white text-[42px] sm:text-[56px] lg:text-[70px] xl:text-[82px] leading-[1.02] tracking-tight uppercase">
+                  <h1 className="font-serif text-white text-[38px] sm:text-[54px] lg:text-[70px] xl:text-[82px] leading-[1.02] tracking-tight uppercase">
                     <span className="block lg:whitespace-nowrap">
                       YOUR MENTAL
                     </span>
@@ -83,17 +83,17 @@ export default async function HomePage() {
                 </HeroReveal>
 
                 <HeroReveal delay={0.18}>
-                  <p className="mt-4 text-white/95 text-[14.5px] sm:text-[15.5px] font-light tracking-wide max-w-md drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
+                  <p className="mt-3.5 sm:mt-4 mx-auto lg:mx-0 text-white/95 text-[14px] sm:text-[15.5px] font-light tracking-wide max-w-md drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
                     {settings.heroSubtitle}
                   </p>
                 </HeroReveal>
               </div>
 
-              <HeroReveal delay={0.3}>
+              <HeroReveal delay={0.3} className="hidden lg:block">
                 <a
                   href="#services"
                   aria-label="Scroll down to services"
-                  className="mt-8 lg:mt-0 inline-flex items-center justify-center relative w-28 h-28 group"
+                  className="inline-flex items-center justify-center relative w-28 h-28 group"
                 >
                   <Image
                     src="/images/scroll-down-button-image-2.svg"
@@ -113,24 +113,24 @@ export default async function HomePage() {
               </HeroReveal>
             </div>
 
-            {/* Mobile/Tablet Hero Portrait */}
-            <div className="lg:hidden relative w-full aspect-[4/3.6] my-2 overflow-hidden">
+            {/* Mobile/Tablet Complete Hero Image (Exact Native 3:2 Ratio — No Cropping) */}
+            <div className="lg:hidden relative w-full max-w-[680px] mx-auto aspect-[3/2] my-1 overflow-hidden shadow-sm">
               <Image
                 src="/images/nalvora-hero-counseling.jpg"
                 alt="Calm woman sitting on a green sofa ready for online counseling at Nalvora"
                 fill
                 priority
                 quality={95}
-                sizes="100vw"
-                className="object-cover object-[48%_20%]"
+                sizes="(max-width: 1024px) 100vw, 680px"
+                className="object-cover object-center"
               />
             </div>
 
             {/* Right Column: Years of Experience */}
-            <div className="py-6 lg:pb-32 xl:pb-36 lg:pr-2 lg:self-end flex justify-end lg:w-[20%]">
+            <div className="pt-5 pb-8 sm:pt-6 sm:pb-10 lg:pb-32 xl:pb-36 lg:pr-2 lg:self-end flex justify-center lg:justify-end lg:w-[20%]">
               <HeroReveal delay={0.25}>
-                <div className="inline-flex flex-col items-end text-right">
-                  <p className="font-serif text-[56px] md:text-[68px] xl:text-[78px] leading-[0.92] tracking-tight tabular-nums text-[#1E3536]">
+                <div className="inline-flex flex-col items-center lg:items-end text-center lg:text-right">
+                  <p className="font-serif text-[52px] sm:text-[60px] md:text-[68px] xl:text-[78px] leading-[0.92] tracking-tight tabular-nums text-[#1E3536]">
                     {settings.yearsExperience}
                   </p>
                   <span
