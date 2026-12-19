@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AppointmentForm } from "@/components/AppointmentForm";
 import { FadeUp, HeroReveal } from "@/components/MotionPrimitives";
+import { HeroImageSlider } from "@/components/HeroImageSlider";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/case-studies";
 import { testimonials } from "@/data/testimonials";
@@ -47,21 +48,9 @@ export default async function HomePage() {
             className="pointer-events-none select-none hidden md:block absolute right-0 top-0 w-56 lg:w-[21%] lg:max-w-[340px] h-auto opacity-45 z-10"
           />
 
-          {/* Full-Height Center-Right Hero Portrait (Flush Top to Bottom on Desktop) */}
+          {/* Full-Height Center-Right Hero Portrait Slider (Desktop) */}
           <div className="hidden lg:block absolute inset-y-0 left-[27.8%] w-[51.2%] z-10 overflow-hidden">
-            <Image
-              src="/images/nalvora-hero-counseling.jpg"
-              alt="Calm woman sitting on a green sofa ready for online counseling at Nalvora"
-              fill
-              priority
-              quality={95}
-              sizes="52vw"
-              className="object-cover object-[48%_20%]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#223E3F]/55 via-[#223E3F]/15 to-transparent"
-            />
+            <HeroImageSlider sizes="52vw" showScrim />
           </div>
 
           <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 relative z-20 flex flex-col lg:flex-row justify-between">
@@ -113,17 +102,9 @@ export default async function HomePage() {
               </HeroReveal>
             </div>
 
-            {/* Mobile/Tablet Complete Hero Image (Exact Native 3:2 Ratio — No Cropping) */}
-            <div className="lg:hidden relative w-full max-w-[680px] mx-auto aspect-[3/2] my-1 overflow-hidden shadow-sm">
-              <Image
-                src="/images/nalvora-hero-counseling.jpg"
-                alt="Calm woman sitting on a green sofa ready for online counseling at Nalvora"
-                fill
-                priority
-                quality={95}
-                sizes="(max-width: 1024px) 100vw, 680px"
-                className="object-cover object-center"
-              />
+            {/* Mobile/Tablet Edge-to-Edge Hero Slider (Zero Left/Right Margin) */}
+            <div className="lg:hidden relative -mx-5 sm:-mx-8 w-[calc(100%+2.5rem)] sm:w-[calc(100%+4rem)] aspect-[3/2] my-1 overflow-hidden">
+              <HeroImageSlider sizes="100vw" />
             </div>
 
             {/* Right Column: Years of Experience */}
