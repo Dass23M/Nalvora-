@@ -30,6 +30,15 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: "/",
     },
+    icons: {
+      icon: [
+        { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icon.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: "/favicon-96x96.png",
+      apple: "/apple-icon.png",
+    },
     openGraph: {
       type: "website",
       locale: "en_US",
@@ -79,6 +88,13 @@ export default async function RootLayout({
     alternateName: `${settings.brandName} — ${settings.tagline}`,
     description: settings.seoDescription,
     url: siteConfig.url,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/icon.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${siteConfig.url}/images/nalvora-logo-transparent.png`,
     telephone: settings.phone,
     email: settings.email,
     areaServed: ["Sri Lanka", "Worldwide"],

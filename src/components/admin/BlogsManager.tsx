@@ -431,7 +431,7 @@ export function BlogsManager({
               Live Google Search Preview
             </p>
             <p className="text-xs text-[#1E3838]">
-              https://nalvora.vercel.app/blog/{editing.slug || "article-slug"}
+              https://nalvoracare.com/blog/{editing.slug || "article-slug"}
             </p>
             <p className="text-base text-[#1a0dab] font-medium truncate">
               {previewTitle} | Nalvora

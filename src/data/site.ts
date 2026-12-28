@@ -7,7 +7,7 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://nalvora.vercel.app"),
+      : "https://nalvoracare.com"),
   phone: "+94 70 1551 878",
   email: "hellonalvora@gmail.com",
   address: "Online Counseling & Telehealth\nConfidential Video Consultations",
