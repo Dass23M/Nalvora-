@@ -41,4 +41,20 @@ export const teamMembers: TeamMember[] = [
       "EFT Certified Therapist",
     ],
   },
+  {
+    slug: "shashila-wasana-de-silva",
+    name: "U. Shashila Wasana De Silva",
+    role: "Early Childhood Educator | Child Development & Wellbeing",
+    specialty: "Child Development & Wellbeing",
+    experience: "Child Wellbeing",
+    image: "/images/Warm Counselling Brand Portrait.png",
+    imageClassName: "object-[42%_top]",
+    bio: "U. Shashila Wasana De Silva is an Early Childhood Educator focused on nurturing healthy child development, emotional security, and holistic wellbeing. She partners warmly with young children and parents to build confident early foundations, positive learning habits, and supportive home routines.",
+    credentials: [
+      "Early Childhood Education",
+      "Child Development & Emotional Wellbeing",
+      "Parent Guidance & Supportive Routines",
+      "Foundational Learning & Care",
+    ],
+  },
 ];
