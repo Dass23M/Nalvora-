@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Mail, Phone, Video } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { getSiteSettings } from "@/lib/services/settings.service";
 
@@ -101,17 +102,19 @@ export async function Footer() {
             <div className="md:col-span-4 md:flex md:justify-end">
               <div className="space-y-3.5 text-[14px] text-[#1E3536]">
                 <div className="flex items-start gap-3">
-                  <span className="text-[#F17C53] font-medium w-5 shrink-0">
-                    L:
-                  </span>
+                  <Video
+                    aria-hidden="true"
+                    className="w-4 h-4 text-[#F17C53] shrink-0 mt-1"
+                  />
                   <p className="whitespace-pre-line leading-relaxed text-[#526162]">
                     {settings.locationText}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-[#F17C53] font-medium w-5 shrink-0">
-                    P:
-                  </span>
+                  <Phone
+                    aria-hidden="true"
+                    className="w-4 h-4 text-[#F17C53] shrink-0"
+                  />
                   <a
                     href={`tel:${settings.phone.replace(/\s+/g, "")}`}
                     className="text-[#526162] hover:text-[#F17C53] transition-colors"
@@ -120,9 +123,10 @@ export async function Footer() {
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-[#F17C53] font-medium w-5 shrink-0">
-                    M:
-                  </span>
+                  <Mail
+                    aria-hidden="true"
+                    className="w-4 h-4 text-[#F17C53] shrink-0"
+                  />
                   <a
                     href={`mailto:${settings.email}`}
                     className="text-[#526162] hover:text-[#F17C53] transition-colors"
