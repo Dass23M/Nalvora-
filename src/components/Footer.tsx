@@ -12,9 +12,9 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="w-full">
+    <footer className="w-full overflow-x-clip">
       {/* Dark Teal Counseling Trust & Values Strip */}
-      <div className="bg-[#1E3838] py-6 overflow-hidden border-y border-white/10">
+      <div className="bg-[#1E3838] py-6 w-full max-w-full overflow-hidden border-y border-white/10">
         <div className="flex w-max animate-marquee items-center gap-12 px-8">
           {highlights.map((item, idx) => (
             <div

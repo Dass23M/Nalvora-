@@ -17,7 +17,7 @@ export default async function HomePage() {
   const featuredCase3 = caseStudies[2]; // Mental health
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-clip">
       <Navbar variant="white" />
 
       <main className="flex-1">
@@ -142,7 +142,7 @@ export default async function HomePage() {
             <FadeUp className="text-center relative">
               <p
                 aria-hidden="true"
-                className="font-serif text-[64px] sm:text-[110px] lg:text-[165px] leading-none tracking-wide text-[#E5D384]/60 uppercase select-none"
+                className="font-serif text-[52px] sm:text-[100px] lg:text-[165px] leading-none tracking-wide text-[#E5D384]/60 uppercase select-none"
               >
                 SERVICES
               </p>
@@ -379,12 +379,12 @@ export default async function HomePage() {
         </section>
 
         {/* 5. TESTIMONIALS SECTION */}
-        <section className="bg-[#FCE1D6] py-20 md:py-28 overflow-hidden">
+        <section className="bg-[#FCE1D6] py-20 md:py-28 overflow-x-clip">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
             <FadeUp className="text-center relative">
               <p
                 aria-hidden="true"
-                className="font-serif text-[48px] sm:text-[96px] lg:text-[148px] leading-none tracking-wide text-[#F4BCA7] uppercase select-none"
+                className="font-serif text-[38px] sm:text-[84px] lg:text-[148px] leading-none tracking-wide text-[#F4BCA7] uppercase select-none"
               >
                 TESTIMONIALS
               </p>
@@ -436,7 +436,7 @@ export default async function HomePage() {
 
         {/* 6. PRICING / THERAPY COSTS */}
         <section
-          className="py-20 md:py-28"
+          className="py-20 md:py-28 overflow-x-clip"
           style={{
             background:
               "linear-gradient(180deg, #FCE1D6 0%, #FFFFFF 14%, #FFFFFF 100%)",
@@ -513,7 +513,7 @@ export default async function HomePage() {
 
         {/* 7. BOOK AN APPOINTMENT / CONTACT SECTION */}
         <section
-          className="py-20 md:py-28"
+          className="py-20 md:py-28 overflow-x-clip"
           style={{
             background:
               "linear-gradient(90deg, #F8C6B3 0%, #FAD9CC 45%, #FFFFFF 100%)",
@@ -533,7 +533,7 @@ export default async function HomePage() {
 
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left: Coral-framed White Form */}
-              <FadeUp delay={0.08} className="lg:col-span-6">
+              <FadeUp delay={0.08} className="lg:col-span-6 min-w-0">
                 <div
                   className="p-6 sm:p-8"
                   style={{
@@ -548,7 +548,7 @@ export default async function HomePage() {
               {/* Right: Hours, Contact, Address, Dark Teal FAQ Box */}
               <FadeUp
                 delay={0.15}
-                className="lg:col-span-6 flex flex-col justify-between gap-10"
+                className="lg:col-span-6 min-w-0 flex flex-col justify-between gap-10"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>

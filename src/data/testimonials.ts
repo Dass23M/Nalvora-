@@ -13,7 +13,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "My therapist has been a constant source of support and validation, guiding me through some of the toughest challenges I've ever faced.",
     role: "Individual Therapy Client",
-    tilt: "-rotate-2",
+    tilt: "sm:-rotate-2",
   },
   {
     name: "AMANDA REED",
@@ -21,7 +21,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "My therapist's compassionate listening and evidence-based interventions have helped me break free from the grip of depression and rediscover ❤️ joy in life.",
     role: "Depression Counselling Client",
-    tilt: "rotate-2",
+    tilt: "sm:rotate-2",
   },
   {
     name: "BRYAN KNIGHT",
@@ -29,7 +29,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "My therapist helped me healthily process my emotions and gradually rebuild my sense of self.",
     role: "Anxiety & Stress Client",
-    tilt: "-rotate-2",
+    tilt: "sm:-rotate-2",
   },
   {
     name: "LOUIS FERGUSON",
@@ -37,7 +37,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "I came to therapy feeling lost and overwhelmed, but my therapist provided a safe space for me to explore my 😊 thoughts and emotions.",
     role: "Couple Therapy Client",
-    tilt: "rotate-2",
+    tilt: "sm:rotate-2",
   },
 ];
 
