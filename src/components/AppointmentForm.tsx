@@ -6,12 +6,22 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { services } from "@/data/services";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface AppointmentFormProps {
   mode?: "contact" | "appointment";
   title?: string;
   submitClassName?: string;
 }
+
+type FormField =
+  | "fullName"
+  | "email"
+  | "phone"
+  | "service"
+  | "date"
+  | "time"
+  | "message";
 
 export function AppointmentForm({
   mode = "contact",
@@ -28,12 +38,73 @@ export function AppointmentForm({
     message: "",
     website: "", // honeypot field
   });
+  const [errors, setErrors] = useState<Partial<Record<FormField, string>>>({});
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileRef = useRef<HTMLDivElement | null>(null);
+
+  const isFormComplete =
+    formData.fullName.trim().length > 0 &&
+    EMAIL_REGEX.test(formData.email.trim()) &&
+    formData.phone.trim().length > 0 &&
+    formData.service.trim().length > 0 &&
+    formData.message.trim().length > 0 &&
+    (mode !== "appointment" ||
+      (formData.date.trim().length > 0 && formData.time.trim().length > 0));
+
+  const validateForm = (): Partial<Record<FormField, string>> => {
+    const nextErrors: Partial<Record<FormField, string>> = {};
+    if (!formData.fullName.trim()) {
+      nextErrors.fullName = "Please enter your full name.";
+    }
+    if (!formData.email.trim()) {
+      nextErrors.email = "Please enter your email address.";
+    } else if (!EMAIL_REGEX.test(formData.email.trim())) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    if (!formData.phone.trim()) {
+      nextErrors.phone = "Please enter your phone number.";
+    }
+    if (!formData.service.trim()) {
+      nextErrors.service = "Please select a service.";
+    }
+    if (mode === "appointment") {
+      if (!formData.date.trim()) {
+        nextErrors.date = "Please choose a preferred date.";
+      }
+      if (!formData.time.trim()) {
+        nextErrors.time = "Please choose a preferred time.";
+      }
+    }
+    if (!formData.message.trim()) {
+      nextErrors.message = "Please tell us how we can help.";
+    }
+    return nextErrors;
+  };
+
+  const handleFieldChange = (field: FormField, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      if (Object.keys(next).length === 0 && status === "error") {
+        setStatus("idle");
+        setErrorMsg("");
+      }
+      return next;
+    });
+  };
+
+  const getFieldClassName = (field: FormField, extra = "") =>
+    `w-full border px-3.5 py-2.5 text-[13px] text-[#1E3536] placeholder:text-black/35 focus:outline-none transition-colors ${
+      errors[field]
+        ? "border-red-400 focus:border-red-500"
+        : "border-black/15 focus:border-[#F17C53]"
+    } ${extra}`.trim();
 
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !turnstileRef.current) return;
@@ -67,6 +138,16 @@ export function AppointmentForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setStatus("error");
+      setErrorMsg("Please fill in all highlighted fields before submitting.");
+      return;
+    }
+
+    setErrors({});
     setStatus("submitting");
     setErrorMsg("");
 
@@ -89,6 +170,7 @@ export function AppointmentForm({
       }
 
       setStatus("success");
+      setErrors({});
       setFormData({
         fullName: "",
         email: "",
@@ -128,7 +210,11 @@ export function AppointmentForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-10 space-y-5">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="bg-white p-6 sm:p-10 space-y-5"
+    >
       {title && (
         <h2 className="font-serif text-2xl sm:text-[28px] text-[#1E3536] uppercase tracking-wide mb-4">
           {title}
@@ -159,13 +245,15 @@ export function AppointmentForm({
             id={`${mode}-fullName`}
             type="text"
             required
+            aria-invalid={Boolean(errors.fullName)}
             placeholder="Enter your full name"
             value={formData.fullName}
-            onChange={(e) =>
-              setFormData({ ...formData, fullName: e.target.value })
-            }
-            className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] placeholder:text-black/35 focus:outline-none focus:border-[#F17C53] transition-colors"
+            onChange={(e) => handleFieldChange("fullName", e.target.value)}
+            className={getFieldClassName("fullName")}
           />
+          {errors.fullName && (
+            <p className="mt-1 text-[11.5px] text-red-600">{errors.fullName}</p>
+          )}
         </div>
 
         <div>
@@ -179,13 +267,15 @@ export function AppointmentForm({
             id={`${mode}-email`}
             type="email"
             required
+            aria-invalid={Boolean(errors.email)}
             placeholder="you@example.com"
             value={formData.email}
-            onChange={(e) =>
-              setFormData({ ...formData, email: e.target.value })
-            }
-            className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] placeholder:text-black/35 focus:outline-none focus:border-[#F17C53] transition-colors"
+            onChange={(e) => handleFieldChange("email", e.target.value)}
+            className={getFieldClassName("email")}
           />
+          {errors.email && (
+            <p className="mt-1 text-[11.5px] text-red-600">{errors.email}</p>
+          )}
         </div>
 
         <div>
@@ -193,18 +283,21 @@ export function AppointmentForm({
             htmlFor={`${mode}-phone`}
             className="block text-[13px] text-[#1E3536] mb-1.5"
           >
-            Phone number
+            Phone number*
           </label>
           <input
             id={`${mode}-phone`}
             type="tel"
+            required
+            aria-invalid={Boolean(errors.phone)}
             placeholder="Your contact number"
             value={formData.phone}
-            onChange={(e) =>
-              setFormData({ ...formData, phone: e.target.value })
-            }
-            className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] placeholder:text-black/35 focus:outline-none focus:border-[#F17C53] transition-colors"
+            onChange={(e) => handleFieldChange("phone", e.target.value)}
+            className={getFieldClassName("phone")}
           />
+          {errors.phone && (
+            <p className="mt-1 text-[11.5px] text-red-600">{errors.phone}</p>
+          )}
         </div>
 
         <div>
@@ -212,15 +305,15 @@ export function AppointmentForm({
             htmlFor={`${mode}-service`}
             className="block text-[13px] text-[#1E3536] mb-1.5"
           >
-            Services of interest
+            Services of interest*
           </label>
           <select
             id={`${mode}-service`}
+            required
+            aria-invalid={Boolean(errors.service)}
             value={formData.service}
-            onChange={(e) =>
-              setFormData({ ...formData, service: e.target.value })
-            }
-            className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] bg-white focus:outline-none focus:border-[#F17C53] transition-colors"
+            onChange={(e) => handleFieldChange("service", e.target.value)}
+            className={getFieldClassName("service", "bg-white")}
           >
             <option value="">Select...</option>
             {services.map((s) => (
@@ -229,6 +322,9 @@ export function AppointmentForm({
               </option>
             ))}
           </select>
+          {errors.service && (
+            <p className="mt-1 text-[11.5px] text-red-600">{errors.service}</p>
+          )}
         </div>
 
         {mode === "appointment" && (
@@ -238,17 +334,20 @@ export function AppointmentForm({
                 htmlFor={`${mode}-date`}
                 className="block text-[13px] text-[#1E3536] mb-1.5"
               >
-                Date
+                Date*
               </label>
               <input
                 id={`${mode}-date`}
                 type="date"
+                required
+                aria-invalid={Boolean(errors.date)}
                 value={formData.date}
-                onChange={(e) =>
-                  setFormData({ ...formData, date: e.target.value })
-                }
-                className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] focus:outline-none focus:border-[#F17C53] transition-colors"
+                onChange={(e) => handleFieldChange("date", e.target.value)}
+                className={getFieldClassName("date")}
               />
+              {errors.date && (
+                <p className="mt-1 text-[11.5px] text-red-600">{errors.date}</p>
+              )}
             </div>
 
             <div>
@@ -256,17 +355,20 @@ export function AppointmentForm({
                 htmlFor={`${mode}-time`}
                 className="block text-[13px] text-[#1E3536] mb-1.5"
               >
-                Time
+                Time*
               </label>
               <input
                 id={`${mode}-time`}
                 type="time"
+                required
+                aria-invalid={Boolean(errors.time)}
                 value={formData.time}
-                onChange={(e) =>
-                  setFormData({ ...formData, time: e.target.value })
-                }
-                className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] focus:outline-none focus:border-[#F17C53] transition-colors"
+                onChange={(e) => handleFieldChange("time", e.target.value)}
+                className={getFieldClassName("time")}
               />
+              {errors.time && (
+                <p className="mt-1 text-[11.5px] text-red-600">{errors.time}</p>
+              )}
             </div>
           </>
         )}
@@ -277,18 +379,21 @@ export function AppointmentForm({
           htmlFor={`${mode}-message`}
           className="block text-[13px] text-[#1E3536] mb-1.5"
         >
-          How Can We Help?
+          How Can We Help?*
         </label>
         <textarea
           id={`${mode}-message`}
           rows={4}
+          required
+          aria-invalid={Boolean(errors.message)}
           placeholder="Tell us what support you need..."
           value={formData.message}
-          onChange={(e) =>
-            setFormData({ ...formData, message: e.target.value })
-          }
-          className="w-full border border-black/15 px-3.5 py-2.5 text-[13px] text-[#1E3536] placeholder:text-black/35 focus:outline-none focus:border-[#F17C53] transition-colors resize-y"
+          onChange={(e) => handleFieldChange("message", e.target.value)}
+          className={getFieldClassName("message", "resize-y")}
         />
+        {errors.message && (
+          <p className="mt-1 text-[11.5px] text-red-600">{errors.message}</p>
+        )}
       </div>
 
       {TURNSTILE_SITE_KEY && (
@@ -302,9 +407,12 @@ export function AppointmentForm({
       )}
 
       {status === "error" && (
-        <p role="alert" className="text-xs text-red-600">
+        <div
+          role="alert"
+          className="border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700"
+        >
           {errorMsg}
-        </p>
+        </div>
       )}
 
       <button
@@ -312,7 +420,11 @@ export function AppointmentForm({
         disabled={status === "submitting"}
         className={
           submitClassName ||
-          "w-full bg-[#F7B69E] hover:bg-[#F17C53] disabled:opacity-60 text-white text-[14px] font-medium py-3.5 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          `w-full disabled:opacity-60 text-[14px] font-medium py-3.5 transition-colors duration-300 flex items-center justify-center gap-2 cursor-pointer ${
+            isFormComplete
+              ? "bg-[#F17C53] hover:bg-[#df6840] text-white shadow-sm"
+              : "bg-[#F7B69E] hover:bg-[#f2a488] text-white/90"
+          }`
         }
       >
         {status === "submitting" && (
