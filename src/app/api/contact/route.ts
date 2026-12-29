@@ -7,6 +7,15 @@ import {
 } from "@/lib/services/submission.service";
 import { getSiteSettings } from "@/lib/services/settings.service";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import {
+  buildAdminNotificationEmail,
+  buildUserConfirmationEmail,
+} from "@/lib/email/templates";
+import {
+  getConfiguredFromEmail,
+  isCustomSenderConfigured,
+  sendResendEmail,
+} from "@/lib/email/resend";
 
 const contactSchema = z.object({
   fullName: z
@@ -32,15 +41,6 @@ const contactSchema = z.object({
   website: z.string().max(200).optional(), // honeypot
   turnstileToken: z.string().max(2048).optional(),
 });
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
 
 export async function POST(request: Request) {
   try {
@@ -127,64 +127,75 @@ export async function POST(request: Request) {
       mode,
     });
 
-    // 2. Send Resend email notification (non-blocking for DB-saved inquiries)
-    const resendKey = process.env.RESEND_API_KEY;
+    // 2. Send branded Nalvora emails via Resend (non-blocking for DB-saved inquiries)
+    const resendKey = process.env.RESEND_API_KEY?.trim();
     if (resendKey) {
       try {
         const settings = await getSiteSettings();
-        const safeName = escapeHtml(fullName);
-        const safeEmail = escapeHtml(email);
-        const safePhone = escapeHtml(phone || "N/A");
-        const safeService = escapeHtml(service || "N/A");
-        const safeDate = date ? escapeHtml(date) : "";
-        const safeTime = time ? escapeHtml(time) : "";
-        const safeMessage = escapeHtml(message || "N/A").replaceAll(
-          "\n",
-          "<br />"
-        );
+        const fromEmail = getConfiguredFromEmail();
+        const clinicEmail = settings.email || siteConfig.email;
+        const adminRecipient =
+          process.env.CONTACT_TO_EMAIL?.trim() || clinicEmail;
 
-        const subject =
-          mode === "appointment"
-            ? `New Appointment Request from ${fullName}`
-            : `New Contact Message from ${fullName}`;
+        const emailPayload = {
+          fullName,
+          email,
+          phone,
+          service,
+          date,
+          time,
+          message,
+          mode,
+          submissionId: saved?.id ?? null,
+          clinicPhone: settings.phone || siteConfig.phone,
+          clinicEmail,
+          siteUrl: siteConfig.url,
+        };
 
-        const html = `
-          <h2>${escapeHtml(subject)}</h2>
-          <p><strong>Name:</strong> ${safeName}</p>
-          <p><strong>Email:</strong> ${safeEmail}</p>
-          <p><strong>Phone:</strong> ${safePhone}</p>
-          <p><strong>Service:</strong> ${safeService}</p>
-          ${safeDate ? `<p><strong>Preferred Date:</strong> ${safeDate}</p>` : ""}
-          ${safeTime ? `<p><strong>Preferred Time:</strong> ${safeTime}</p>` : ""}
-          <p><strong>Message:</strong><br />${safeMessage}</p>
-        `;
+        const adminEmail = buildAdminNotificationEmail(emailPayload);
+        const shouldSendAutoReply =
+          isCustomSenderConfigured(fromEmail) &&
+          process.env.CONTACT_AUTO_REPLY_ENABLED !== "false";
 
-        const emailRes = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            from: process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev",
-            to: [
-              process.env.CONTACT_TO_EMAIL ||
-                settings.email ||
-                siteConfig.email,
-            ],
-            reply_to: email,
-            subject,
-            html,
+        const sendTasks = [
+          sendResendEmail(resendKey, {
+            from: fromEmail,
+            to: [adminRecipient],
+            replyTo: email,
+            subject: adminEmail.subject,
+            html: adminEmail.html,
+            text: adminEmail.text,
           }),
-        });
+        ];
 
-        if (emailRes.ok) {
+        if (shouldSendAutoReply) {
+          const userEmail = buildUserConfirmationEmail(emailPayload);
+          sendTasks.push(
+            sendResendEmail(resendKey, {
+              from: fromEmail,
+              to: [email],
+              replyTo: clinicEmail,
+              subject: userEmail.subject,
+              html: userEmail.html,
+              text: userEmail.text,
+            })
+          );
+        }
+
+        const results = await Promise.all(sendTasks);
+        const adminResult = results[0];
+        const autoReplyResult = results[1];
+
+        if (adminResult.ok) {
           if (saved?.id) {
             await markSubmissionEmailSent(saved.id);
           }
         } else {
-          const errText = await emailRes.text().catch(() => "");
-          console.error("Resend delivery failed:", emailRes.status, errText);
+          console.error(
+            "Resend admin delivery failed:",
+            adminResult.status,
+            adminResult.error
+          );
           if (!saved) {
             return NextResponse.json(
               {
@@ -194,6 +205,14 @@ export async function POST(request: Request) {
               { status: 502 }
             );
           }
+        }
+
+        if (autoReplyResult && !autoReplyResult.ok) {
+          console.error(
+            "Resend confirmation delivery failed:",
+            autoReplyResult.status,
+            autoReplyResult.error
+          );
         }
       } catch (err) {
         console.error("Resend request error:", err);
